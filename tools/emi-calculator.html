@@ -143,16 +143,11 @@
   <header class="site-header">
     <a href="/" class="logo"><span>Tools</span>Hub</a>
     <nav>
-      <a href="/tools/">All Tools</a>
+      <a href="/tools/">Tools</a>
+      <a href="/guides/">Guides</a>
       <a href="/pages/about.html">About</a>
     </nav>
   </header>
-
-  <!-- Cross-link Bar -->
-  <div class="cross-link-bar">
-    🔥 Check today's best deals on <a href="https://deals.akibsaify.in/" target="_blank" rel="noopener">DealDrops</a> — Top offers on Electronics, Fashion & more
-  </div>
-
   <div class="container">
 
     <!-- Breadcrumb -->
@@ -374,37 +369,22 @@
       </div>
     </section>
 
-    <!-- Related Deals from DealDrops -->
-    <section class="content-section deals-section">
-        <h2>🛒 No-Cost EMI Deals</h2>
-        <p>Found your EMI amount? Browse products available on No-Cost EMI from top stores.</p>
-        <div class="deals-grid">
-            <a href="https://deals.akibsaify.in/electronics/" target="_blank" rel="noopener" class="deal-card">
-                <div class="deal-icon">📱</div>
-                <div>
-                    <div class="deal-title">Electronics on EMI</div>
-                    <div class="deal-desc">Laptops, phones & gadgets with No-Cost EMI options on Amazon & Flipkart.</div>
-                    <div class="deal-cta">View deals on DealDrops →</div>
-                </div>
-            </a>
-            <a href="https://deals.akibsaify.in/home-kitchen/" target="_blank" rel="noopener" class="deal-card">
-                <div class="deal-icon">🏠</div>
-                <div>
-                    <div class="deal-title">Home & Kitchen Deals</div>
-                    <div class="deal-desc">Appliances & furniture available on easy monthly instalments.</div>
-                    <div class="deal-cta">View deals on DealDrops →</div>
-                </div>
-            </a>
-            <a href="https://deals.akibsaify.in/guides/budget-electronics-worth-buying-india/" target="_blank" rel="noopener" class="deal-card">
-                <div class="deal-icon">💡</div>
-                <div>
-                    <div class="deal-title">Budget Electronics — What's Worth It?</div>
-                    <div class="deal-desc">Stop wasting money on cheap products. Find real value instead.</div>
-                    <div class="deal-cta">Read the guide →</div>
-                </div>
-            </a>
-        </div>
-    </section>
+    <!-- Related Guides -->
+    <div style="max-width: 700px; margin: 2rem auto; padding: 0 20px;">
+      <h2 style="font-size: 1rem; font-weight: 700; margin-bottom: 12px;">Related Guides</h2>
+      <div class="related-tools-grid" style="padding:0;">
+        <a href="/guides/best-laptops-under-50000-india-emi-breakdown.html" class="tool-card" style="padding:16px;">
+          <div class="tc-icon">💻</div>
+          <div class="tc-title">Best Laptops Under ₹50,000 — With EMI Breakdown</div>
+          <div class="tc-desc">Top picks with actual EMI calculations</div>
+        </a>
+        <a href="/guides/budget-electronics-worth-buying-india.html" class="tool-card" style="padding:16px;">
+          <div class="tc-icon">🔌</div>
+          <div class="tc-title">Budget Electronics Worth Buying</div>
+          <div class="tc-desc">Where cheap becomes expensive, and where value lives</div>
+        </a>
+      </div>
+    </div>
 
     <section class="content-section">
         <h2>📚 Recommended Resources</h2>
@@ -432,8 +412,6 @@
       <a href="/pages/disclaimer.html">Disclaimer</a>
     </div>
     <div class="footer-links" style="margin-top:8px;font-size:0.85rem;">
-      <a href="https://deals.akibsaify.in/" target="_blank" rel="noopener">DealDrops</a>
-      <a href="https://habits.akibsaify.in/" target="_blank" rel="noopener">HabitStack</a>
       <a href="https://akibsaify.in/" target="_blank" rel="noopener">akibsaify.in</a>
       <a href="https://www.youtube.com/@QuizDropDaily" target="_blank" rel="noopener">QuizDropDaily</a>
     </div>
@@ -494,12 +472,7 @@
 
         // GA4 event
         if (typeof gtag === 'function') {
-          gtag('event', 'calculate_emi', {
-            loan_amount: P,
-            interest_rate: annualRate,
-            tenure_years: years,
-            emi: emi
-          });
+          gtag('event', 'calculate_emi');
         }
       }
 

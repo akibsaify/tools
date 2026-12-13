@@ -172,16 +172,11 @@
   <header class="site-header">
     <a href="/" class="logo"><span>Tools</span>Hub</a>
     <nav>
-      <a href="/tools/">All Tools</a>
+      <a href="/tools/">Tools</a>
+      <a href="/guides/">Guides</a>
       <a href="/pages/about.html">About</a>
     </nav>
   </header>
-
-  <!-- Cross-link Bar -->
-  <div class="cross-link-bar">
-    🔥 Check today's best deals on <a href="https://deals.akibsaify.in/" target="_blank" rel="noopener">DealDrops</a> — Top offers on Electronics, Fashion & more
-  </div>
-
   <div class="container">
 
     <!-- Breadcrumb -->
@@ -396,7 +391,7 @@
       <h2>Tips to Maximise Your Take-Home Salary</h2>
       <ol>
         <li><strong>Negotiate salary structure wisely.</strong> A lower basic salary means lower PF deduction and lower taxable income, but it also means lower PF savings and lower HRA. Find the right balance based on your financial goals and whether you rent a house.</li>
-        <li><strong>Choose the right tax regime.</strong> Compare old and new tax regimes using our <a href="/tools/income-tax-calculator.html">Income Tax Calculator</a>. If your deductions under the old regime (80C, 80D, HRA, home loan) exceed &#8377;3.75 lakh, the old regime may save you more tax.</li>
+        <li><strong>Choose the right tax regime.</strong> Compare old and new tax regimes using our <a href="/tools/income-tax-calculator.html">Income Tax Calculator</a>. If your deductions under the old regime (80C, 80D, HRA, home loan) are above about &#8377;5.4 lakh at a &#8377;15 lakh salary, or &#8377;8 lakh at &#8377;25 lakh or more, the old regime may save you more tax.</li>
         <li><strong>Submit investment proofs early.</strong> Do not wait until the end of the financial year. Submit proofs of your 80C investments, 80D insurance premiums and rent receipts for HRA to your employer early so they reduce your monthly TDS, giving you more take-home pay throughout the year.</li>
         <li><strong>Opt for tax-free components.</strong> Ask your employer to include meal coupons (up to &#8377;50 per meal), leave travel allowance, telephone and internet reimbursement, and fuel allowance in your CTC structure. These are tax-exempt up to specified limits.</li>
         <li><strong>Claim HRA exemption if applicable.</strong> If you live in rented accommodation and receive HRA, you can claim exemption on the least of: actual HRA received, 50% of basic (40% in non-metro), or rent paid minus 10% of basic. Use our <a href="/tools/hra-calculator.html">HRA Calculator</a> to check your exemption.</li>
@@ -511,8 +506,6 @@
       <a href="/pages/disclaimer.html">Disclaimer</a>
     </div>
     <div class="footer-links" style="margin-top:8px;font-size:0.85rem;">
-      <a href="https://deals.akibsaify.in/" target="_blank" rel="noopener">DealDrops</a>
-      <a href="https://habits.akibsaify.in/" target="_blank" rel="noopener">HabitStack</a>
       <a href="https://akibsaify.in/" target="_blank" rel="noopener">akibsaify.in</a>
       <a href="https://www.youtube.com/@QuizDropDaily" target="_blank" rel="noopener">QuizDropDaily</a>
     </div>
@@ -583,6 +576,9 @@
         // Section 87A rebate: if taxable income <= 12,00,000, full rebate
         if (taxableIncome <= 1200000) {
           tax = 0;
+        } else {
+          // Marginal relief: tax cannot exceed the income above 12,00,000
+          tax = Math.min(tax, taxableIncome - 1200000);
         }
 
         // Health & education cess: 4%
@@ -723,13 +719,7 @@
 
         // GA4 event
         if (typeof gtag === 'function') {
-          gtag('event', 'calculate_salary', {
-            annual_ctc: annualCTC,
-            basic_pct: basicPct,
-            pf_enabled: pfEnabled,
-            monthly_inhand: netMonthly,
-            annual_inhand: netAnnual
-          });
+          gtag('event', 'calculate_salary');
         }
       }
 

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calorie Calculator — Daily Calorie Needs (TDEE & BMR) | ToolsHub</title>
+  <meta name="description" content="Free online calorie calculator using the Mifflin-St Jeor equation. Find your BMR and TDEE based on age, gender, height, weight and activity level. Get calorie targets to lose, maintain or gain weight.">
+  <meta name="keywords" content="calorie calculator, TDEE calculator, BMR calculator, daily calorie needs, Mifflin-St Jeor, calorie deficit, calorie surplus, weight loss calculator, maintenance calories">
+  <meta name="author" content="Akib Saify">
+  <link rel="canonical" href="https://tools.akibsaify.in/tools/calorie-calculator.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Calorie Calculator — Daily Calorie Needs (TDEE & BMR) | ToolsHub">
+  <meta property="og:description" content="Free online calorie calculator. Find your BMR and TDEE to lose, maintain or gain weight based on the Mifflin-St Jeor equation.">
+  <meta property="og:url" content="https://tools.akibsaify.in/tools/calorie-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolsHub">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://tools.akibsaify.in/images/og-default.svg">
+  <meta property="og:image:width" content="1200">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Calorie Calculator — Daily Calorie Needs (TDEE & BMR) | ToolsHub">
+  <meta name="twitter:description" content="Free calorie calculator. Find your BMR and TDEE to lose, maintain or gain weight.">
+
+  <!-- AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-6478161332276600">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZ9hjQ.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZSH9HJTRGT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZSH9HJTRGT');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6478161332276600" crossorigin="anonymous"></script>
+
+  <!-- Schema: WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calorie Calculator",
+    "url": "https://tools.akibsaify.in/tools/calorie-calculator.html",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "description": "Free online calorie calculator using the Mifflin-St Jeor equation. Find your BMR and TDEE based on age, gender, height, weight and activity level.",
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": [".instant-answer", "h1", ".faq-item summary"]
+    }
+  }
+  </script>
+
+  <!-- Schema: FAQ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is TDEE (Total Daily Energy Expenditure)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "TDEE is the total number of calories your body burns in a day, including your Basal Metabolic Rate (BMR), physical activity, and the thermic effect of food. It represents your maintenance calories — the amount you need to eat daily to maintain your current weight. TDEE is calculated by multiplying your BMR by an activity factor that ranges from 1.2 (sedentary) to 1.9 (extra active)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between BMR and TDEE?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "BMR (Basal Metabolic Rate) is the number of calories your body needs to perform basic life-sustaining functions like breathing, circulation and cell production while at complete rest. TDEE (Total Daily Energy Expenditure) includes your BMR plus all additional calories burned through physical activity, exercise and digestion. TDEE is always higher than BMR because it accounts for your daily movement and exercise."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many calories should I eat to lose 1 kg per week?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "To lose 1 kg (approximately 2.2 lbs) per week, you need a calorie deficit of about 7,700 calories per week, which works out to roughly 1,100 calories per day. However, most health experts recommend a more moderate deficit of 500 calories per day (about 0.45 kg or 1 lb per week) for sustainable weight loss. Extreme calorie restriction can lead to muscle loss, nutritional deficiencies and metabolic slowdown."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are all calories equal for weight management?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "While all calories provide the same amount of energy (4.184 kilojoules), not all calories are equal in terms of their effect on your body. Protein calories have a higher thermic effect (20-30% of calories are used in digestion) compared to carbs (5-10%) and fats (0-3%). Protein and fibre also promote greater satiety, helping you eat less overall. For optimal health and body composition, focus on nutrient-dense whole foods rather than just calorie counting."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I track my daily calorie intake?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The most effective way to track calories is using a food diary or calorie tracking app such as MyFitnessPal, HealthifyMe or Lose It. Start by weighing your food with a kitchen scale for accuracy. Read nutrition labels on packaged foods. For home-cooked meals, look up individual ingredients and add their calories. Most people underestimate their calorie intake by 20-50%, so measuring portions is essential for accurate tracking."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the minimum safe calorie intake per day?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Health experts generally recommend that women should not eat fewer than 1,200 calories per day and men should not go below 1,500 calories per day without medical supervision. Very low calorie diets (below 800 calories) should only be followed under direct medical guidance. Eating too few calories can cause muscle loss, nutritional deficiencies, fatigue, hair loss, weakened immunity and metabolic adaptation that makes future weight loss harder."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Schema: BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tools.akibsaify.in/" },
+      { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://tools.akibsaify.in/tools/" },
+      { "@type": "ListItem", "position": 3, "name": "Calorie Calculator", "item": "https://tools.akibsaify.in/tools/calorie-calculator.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <a href="/" class="logo"><span>Tools</span>Hub</a>
+    <nav>
+      <a href="/tools/">Tools</a>
+      <a href="/guides/">Guides</a>
+      <a href="/pages/about.html">About</a>
+    </nav>
+  </header>
+  <div class="container">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> &rsaquo; <a href="/tools/">All Tools</a> &rsaquo; Calorie Calculator
+    </nav>
+
+    <!-- Heading -->
+    <h1 style="font-size:1.6rem; font-weight:700; margin-top:20px;">Calorie Calculator &mdash; Daily Calorie Needs (TDEE &amp; BMR)</h1>
+    <p class="last-updated" style="color:var(--text-secondary); margin-bottom:4px;">Calculate your Basal Metabolic Rate and Total Daily Energy Expenditure using the Mifflin-St Jeor equation. Get personalised calorie targets to lose, maintain or gain weight.</p>
+    <p class="last-updated">Last updated: December 2026</p>
+
+    <!-- Instant Answer (AEO) -->
+    <div class="instant-answer" style="background:linear-gradient(135deg,#f0f7ff,#e8f4f8);border-left:4px solid var(--primary,#2563eb);padding:1rem 1.25rem;border-radius:0 8px 8px 0;margin-bottom:1.5rem;font-size:0.95rem;line-height:1.6;">
+      <strong>Quick Answer:</strong> A 25-year-old male, 170 cm tall, weighing 70 kg with a sedentary lifestyle needs approximately <strong>1,971 calories/day</strong> to maintain weight (BMR: 1,643). Use the calculator below with your own details.
+    </div>
+
+    <!-- Tool Box -->
+    <div class="tool-box">
+
+      <!-- Gender -->
+      <div class="form-group">
+        <label>Gender</label>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:6px;">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; min-height:44px; padding:8px 16px; border:1px solid var(--border); border-radius:var(--radius); flex:1; min-width:140px;">
+            <input type="radio" name="gender" value="male" checked style="width:20px; height:20px;"> Male
+          </label>
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; min-height:44px; padding:8px 16px; border:1px solid var(--border); border-radius:var(--radius); flex:1; min-width:140px;">
+            <input type="radio" name="gender" value="female" style="width:20px; height:20px;"> Female
+          </label>
+        </div>
+      </div>
+
+      <!-- Age -->
+      <div class="form-group">
+        <label for="age">Age (years)</label>
+        <div style="display:flex; gap:12px; align-items:center;">
+          <input type="range" id="ageRange" min="15" max="80" value="25" style="flex:1; min-height:44px;">
+          <input type="number" id="age" value="25" min="15" max="80" step="1" inputmode="numeric" style="min-height:44px; width:80px; text-align:center;">
+        </div>
+      </div>
+
+      <!-- Height -->
+      <div class="form-group">
+        <label for="height">Height (cm)</label>
+        <div style="display:flex; gap:12px; align-items:center;">
+          <input type="range" id="heightRange" min="120" max="220" value="170" style="flex:1; min-height:44px;">
+          <input type="number" id="height" value="170" min="120" max="220" step="1" inputmode="numeric" style="min-height:44px; width:80px; text-align:center;">
+        </div>
+      </div>
+
+      <!-- Weight -->
+      <div class="form-group">
+        <label for="weight">Weight (kg)</label>
+        <div style="display:flex; gap:12px; align-items:center;">
+          <input type="range" id="weightRange" min="30" max="200" value="70" style="flex:1; min-height:44px;">
+          <input type="number" id="weight" value="70" min="30" max="200" step="1" inputmode="numeric" style="min-height:44px; width:80px; text-align:center;">
+        </div>
+      </div>
+
+      <!-- Activity Level -->
+      <div class="form-group">
+        <label for="activity">Activity Level</label>
+        <select id="activity" style="min-height:44px; padding:10px 12px; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg); font-size:1rem; width:100%;">
+          <option value="1.2" selected>Sedentary (office job, little exercise)</option>
+          <option value="1.375">Lightly Active (light exercise 1-3 days/week)</option>
+          <option value="1.55">Moderately Active (moderate exercise 3-5 days/week)</option>
+          <option value="1.725">Very Active (hard exercise 6-7 days/week)</option>
+          <option value="1.9">Extra Active (athlete, physical job)</option>
+        </select>
+      </div>
+
+      <!-- Calculate Button -->
+      <button class="btn-calculate" id="calculateBtn" type="button">Calculate Calories</button>
+    </div>
+
+    <!-- Results -->
+    <div class="result-box" id="resultBox" style="display:none;">
+      <div class="result-label">Daily Calories to Maintain Weight (TDEE)</div>
+      <div class="result-main" id="tdeeResult">--</div>
+      <div class="result-grid">
+        <div class="result-item">
+          <div class="val" id="bmrResult">--</div>
+          <div class="lbl">Basal Metabolic Rate (BMR)</div>
+        </div>
+        <div class="result-item">
+          <div class="val" id="loseResult">--</div>
+          <div class="lbl">Calories to Lose Weight</div>
+        </div>
+        <div class="result-item">
+          <div class="val" id="gainResult">--</div>
+          <div class="lbl">Calories to Gain Weight</div>
+        </div>
+        <div class="result-item">
+          <div class="val" id="proteinResult">--</div>
+          <div class="lbl">Daily Protein Recommendation</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AdSense Ad -->
+    <div style="margin:1.5rem 0;text-align:center;">
+      <ins class="adsbygoogle"
+           style="display:block;min-height:100px"
+           data-ad-client="ca-pub-6478161332276600"
+           data-ad-slot="auto"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <!-- Share Buttons -->
+    <div class="share-buttons" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin:1.5rem 0;padding:1rem;background:#f8f9fa;border-radius:8px;align-items:center;">
+      <span style="font-weight:600;font-size:0.85rem;color:#555;margin-right:0.5rem;">Share:</span>
+      <a class="share-btn" onclick="window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(document.title+' '+window.location.href),'_blank')" style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:#25D366;color:#fff;border-radius:6px;font-size:0.8rem;font-weight:600;text-decoration:none;">WhatsApp</a>
+      <a class="share-btn" onclick="window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(document.title)+' &url='+encodeURIComponent(window.location.href),'_blank')" style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:#1DA1F2;color:#fff;border-radius:6px;font-size:0.8rem;font-weight:600;text-decoration:none;">Twitter</a>
+      <a class="share-btn" onclick="navigator.clipboard.writeText(window.location.href).then(function(){this.textContent='Copied!'}.bind(this))" style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:#6c757d;color:#fff;border-radius:6px;font-size:0.8rem;font-weight:600;text-decoration:none;">Copy Link</a>
+    </div>
+
+    <!-- How to Use -->
+    <section class="content-section">
+      <h2>How to Use This Calorie Calculator</h2>
+      <p>This free online calorie calculator estimates your daily calorie needs using the scientifically validated Mifflin-St Jeor equation. Whether you want to lose weight, maintain your current weight or build muscle, follow these steps:</p>
+      <ol>
+        <li><strong>Select Your Gender</strong> &mdash; Choose male or female. The formula uses different constants for each gender because men and women have different metabolic rates due to differences in body composition.</li>
+        <li><strong>Enter Your Age</strong> &mdash; Use the slider or type your age in years. Metabolic rate decreases with age, so this factor is important for an accurate estimate. The calculator supports ages from 15 to 80 years.</li>
+        <li><strong>Enter Your Height</strong> &mdash; Input your height in centimetres using the slider or number field. Taller individuals generally have a higher BMR because they have more body mass to maintain.</li>
+        <li><strong>Enter Your Weight</strong> &mdash; Input your current weight in kilograms. Weight is the most significant factor in calorie calculations as heavier individuals burn more calories at rest.</li>
+        <li><strong>Select Your Activity Level</strong> &mdash; Choose the option that best describes your typical weekly activity. Be honest with this selection, as overestimating activity level is a common reason calorie estimates are inaccurate.</li>
+        <li><strong>View Your Results</strong> &mdash; The calculator instantly displays your BMR, TDEE (maintenance calories), weight loss calories (500 deficit), weight gain calories (500 surplus) and a protein recommendation. Results update automatically when you change any input.</li>
+      </ol>
+    </section>
+
+    <!-- Understanding BMR & TDEE -->
+    <section class="content-section">
+      <h2>Understanding BMR &amp; TDEE</h2>
+      <p>Your <strong>Basal Metabolic Rate (BMR)</strong> is the number of calories your body burns at complete rest to maintain vital functions such as breathing, blood circulation, brain function, cell production and nutrient processing. BMR typically accounts for 60-75% of your total daily calorie expenditure. Even if you stayed in bed all day, your body would still burn this many calories.</p>
+      <p>Your <strong>Total Daily Energy Expenditure (TDEE)</strong> is your BMR plus all additional calories burned through daily activities, exercise and the thermic effect of food (energy used during digestion). TDEE represents the total number of calories you need each day to maintain your current body weight. To lose weight, eat fewer calories than your TDEE. To gain weight, eat more.</p>
+      <p>Several factors affect your BMR and TDEE: age (metabolism slows with age), gender (men typically have higher BMR due to greater muscle mass), height and weight (larger bodies require more energy), body composition (muscle burns more calories than fat at rest), and genetics. While you cannot control all these factors, increasing your muscle mass through resistance training is one of the most effective ways to boost your BMR.</p>
+    </section>
+
+    <!-- Mifflin-St Jeor Formula -->
+    <section class="content-section">
+      <h2>The Mifflin-St Jeor Formula</h2>
+      <p>This calculator uses the <strong>Mifflin-St Jeor equation</strong>, published in 1990 and widely considered the most accurate formula for estimating BMR in healthy individuals. The American Dietetic Association recommends it as the preferred equation for estimating calorie needs.</p>
+      <p style="text-align:center; font-size:1.05rem; font-weight:600; padding:16px; background:var(--bg-secondary); border-radius:var(--radius); margin:12px 0;">
+        Male BMR = 10 &times; weight(kg) + 6.25 &times; height(cm) &minus; 5 &times; age + 5<br>
+        Female BMR = 10 &times; weight(kg) + 6.25 &times; height(cm) &minus; 5 &times; age &minus; 161<br><br>
+        TDEE = BMR &times; Activity Multiplier
+      </p>
+      <p>For example, a 25-year-old male who is 170 cm tall and weighs 70 kg has a BMR of: 10 &times; 70 + 6.25 &times; 170 &minus; 5 &times; 25 + 5 = 700 + 1,062.5 &minus; 125 + 5 = <strong>1,642.5 kcal/day</strong>. Note that BMR is rounded in the calculator display. With a sedentary activity multiplier of 1.2, the TDEE would be approximately 1,642.5 &times; 1.2 = <strong>1,971 kcal/day</strong>.</p>
+    </section>
+
+    <!-- Activity Levels Explained -->
+    <section class="content-section">
+      <h2>Activity Levels Explained</h2>
+      <p>Choosing the correct activity level is crucial for an accurate calorie estimate. Here is what each level means in practical terms:</p>
+      <table class="formula-table">
+        <thead>
+          <tr><th>Activity Level</th><th>Multiplier</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Sedentary</strong></td><td>1.2</td><td>Office job or desk work with little to no exercise. You mostly sit during the day and do not engage in structured physical activity.</td></tr>
+          <tr><td><strong>Lightly Active</strong></td><td>1.375</td><td>Light exercise or sports 1-3 days per week. This includes walking, light yoga, casual cycling or taking the stairs regularly.</td></tr>
+          <tr><td><strong>Moderately Active</strong></td><td>1.55</td><td>Moderate exercise or sports 3-5 days per week. This includes jogging, swimming, gym workouts, dancing or cycling at a moderate pace.</td></tr>
+          <tr><td><strong>Very Active</strong></td><td>1.725</td><td>Hard exercise or sports 6-7 days per week. This includes intense gym sessions, running, competitive sports or a physically active job combined with regular exercise.</td></tr>
+          <tr><td><strong>Extra Active</strong></td><td>1.9</td><td>Very hard exercise, physical job or training twice a day. This applies to professional athletes, construction workers, or people in military training.</td></tr>
+        </tbody>
+      </table>
+      <p>If you are unsure, start with a lower activity level. It is better to slightly underestimate your activity and adjust upwards than to overestimate and eat too many calories.</p>
+    </section>
+
+    <!-- Calorie Goals -->
+    <section class="content-section">
+      <h2>Calorie Goals &mdash; Maintain, Lose or Gain Weight</h2>
+      <p>Once you know your TDEE, you can set calorie targets based on your goals:</p>
+      <ul>
+        <li><strong>Maintain Weight:</strong> Eat at your TDEE level. Your weight will stay roughly the same over time, assuming consistent activity levels.</li>
+        <li><strong>Lose Weight:</strong> Eat below your TDEE to create a calorie deficit. A deficit of 500 calories per day leads to approximately 0.45 kg (1 lb) of weight loss per week. This calculator shows a moderate 500-calorie deficit target. Do not go below 1,200 calories (women) or 1,500 calories (men) without medical supervision.</li>
+        <li><strong>Gain Weight:</strong> Eat above your TDEE to create a calorie surplus. A surplus of 500 calories per day, combined with resistance training, supports muscle growth with minimal fat gain. This calculator shows a 500-calorie surplus target.</li>
+      </ul>
+      <p>Remember that these are estimates. Individual metabolism varies, and real-world results depend on food quality, macronutrient balance, sleep, stress levels and consistency. Track your weight weekly and adjust your calorie intake by 100-200 calories if you are not seeing the expected results after 2-3 weeks.</p>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+
+      <details class="faq-item">
+        <summary>What is TDEE (Total Daily Energy Expenditure)?</summary>
+        <div class="faq-answer">
+          <p>TDEE is the total number of calories your body burns in a day, including your Basal Metabolic Rate (BMR), physical activity, and the thermic effect of food. It represents your maintenance calories &mdash; the amount you need to eat daily to maintain your current weight. TDEE is calculated by multiplying your BMR by an activity factor that ranges from 1.2 (sedentary) to 1.9 (extra active). Knowing your TDEE is the foundation of any weight management plan.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What is the difference between BMR and TDEE?</summary>
+        <div class="faq-answer">
+          <p>BMR (Basal Metabolic Rate) is the number of calories your body needs to perform basic life-sustaining functions like breathing, circulation and cell production while at complete rest. Think of it as the calories you would burn if you stayed in bed all day. TDEE (Total Daily Energy Expenditure) includes your BMR plus all additional calories burned through daily activities, exercise and digestion. TDEE is always higher than BMR and is the number you should use for diet planning.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How many calories should I eat to lose 1 kg per week?</summary>
+        <div class="faq-answer">
+          <p>Since 1 kg of body fat contains approximately 7,700 calories, you would need a weekly deficit of 7,700 calories, or about 1,100 calories per day below your TDEE. However, most nutritionists recommend a more moderate deficit of 500 calories per day (about 0.45 kg or 1 lb per week) for sustainable weight loss. Extreme deficits can lead to muscle loss, nutritional deficiencies, fatigue and metabolic slowdown, making long-term weight management harder.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Are all calories equal for weight management?</summary>
+        <div class="faq-answer">
+          <p>From a pure energy standpoint, a calorie is a calorie. However, different macronutrients affect your body differently. Protein has a higher thermic effect (20-30% of its calories are used in digestion) compared to carbohydrates (5-10%) and fats (0-3%). Protein and fibre also promote greater satiety, helping you feel full on fewer calories. For optimal health and body composition, focus on nutrient-dense whole foods &mdash; lean proteins, vegetables, fruits, whole grains and healthy fats &mdash; rather than just counting calories.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How can I track my daily calorie intake?</summary>
+        <div class="faq-answer">
+          <p>The most effective way to track calories is using a food diary or calorie tracking app such as MyFitnessPal, HealthifyMe or Lose It. Start by weighing your food with a kitchen scale for accuracy &mdash; estimating portions is unreliable, and most people underestimate intake by 20-50%. Read nutrition labels on packaged foods. For home-cooked meals, look up individual ingredients. Track everything including cooking oils, sauces and beverages. Even tracking for just a few weeks builds awareness of portion sizes and calorie content.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What is the minimum safe calorie intake per day?</summary>
+        <div class="faq-answer">
+          <p>Health experts generally recommend that women should not eat fewer than 1,200 calories per day and men should not go below 1,500 calories per day without medical supervision. Very low calorie diets (VLCDs) below 800 calories should only be followed under direct medical guidance for specific clinical situations. Eating too few calories can cause muscle loss, nutritional deficiencies, fatigue, hair loss, weakened immunity, hormonal disruption and metabolic adaptation that makes future weight loss progressively harder.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- AdSense Ad -->
+    <div style="margin:1.5rem 0;text-align:center;">
+      <ins class="adsbygoogle"
+           style="display:block;min-height:100px"
+           data-ad-client="ca-pub-6478161332276600"
+           data-ad-slot="auto"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <!-- Related Tools -->
+    <section class="content-section">
+      <h2>Related Health &amp; Utility Calculators</h2>
+      <div class="related-tools">
+        <a href="/tools/bmi-calculator.html" class="related-tool-card">
+          <div class="rtc-title">BMI Calculator</div>
+          <div class="rtc-desc">Calculate your Body Mass Index and check if your weight is in the healthy range.</div>
+        </a>
+        <a href="/tools/percentage-calculator.html" class="related-tool-card">
+          <div class="rtc-title">Percentage Calculator</div>
+          <div class="rtc-desc">Calculate percentages, increases, decreases and differences instantly.</div>
+        </a>
+        <a href="/tools/age-calculator.html" class="related-tool-card">
+          <div class="rtc-title">Age Calculator</div>
+          <div class="rtc-desc">Calculate your exact age in years, months, days, hours and minutes.</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="content-section">
+        <h2>Recommended Resources</h2>
+        <p>Hand-picked books and tools to help you manage your nutrition and health goals.</p>
+        <div class="related-tools">
+            <a href="https://www.amazon.in/s?k=calorie+counting+guide&tag=mas03ad-21" target="_blank" rel="noopener noreferrer" class="related-tool-card">
+                <div class="rtc-title">Calorie Counting Guide</div>
+                <div class="rtc-desc">A comprehensive guide to understanding calories, macronutrients and building a sustainable diet plan.</div>
+            </a>
+            <a href="https://www.amazon.in/s?k=kitchen+weighing+scale&tag=mas03ad-21" target="_blank" rel="noopener noreferrer" class="related-tool-card">
+                <div class="rtc-title">Kitchen Weighing Scale</div>
+                <div class="rtc-desc">Accurately measure food portions for precise calorie tracking and better nutrition management.</div>
+            </a>
+        </div>
+        <p style="font-size: 0.85rem; color: #888; margin-top: 1rem;">As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.</p>
+    </section>
+
+  </div><!-- /.container -->
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="/pages/about.html">About</a>
+      <a href="/pages/privacy-policy.html">Privacy Policy</a>
+      <a href="/pages/disclaimer.html">Disclaimer</a>
+    </div>
+    <div class="footer-links" style="margin-top:8px;font-size:0.85rem;">
+      <a href="https://akibsaify.in/" target="_blank" rel="noopener">akibsaify.in</a>
+      <a href="https://www.youtube.com/@QuizDropDaily" target="_blank" rel="noopener">QuizDropDaily</a>
+    </div>
+    <p>&copy; <span id="footerYear"></span> ToolsHub. Built by <a href="https://akibsaify.in" target="_blank" rel="noopener">Akib Saify</a>.</p>
+  </footer>
+
+  <script src="/assets/js/utils.js"></script>
+  <script>
+    (function () {
+      // Dynamic footer year
+      document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+      // DOM references
+      var genderRadios = document.querySelectorAll('input[name="gender"]');
+      var ageRange = document.getElementById('ageRange');
+      var ageInput = document.getElementById('age');
+      var heightRange = document.getElementById('heightRange');
+      var heightInput = document.getElementById('height');
+      var weightRange = document.getElementById('weightRange');
+      var weightInput = document.getElementById('weight');
+      var activitySelect = document.getElementById('activity');
+      var calculateBtn = document.getElementById('calculateBtn');
+      var resultBox = document.getElementById('resultBox');
+
+      // Sync range sliders with number inputs
+      ageRange.addEventListener('input', function () { ageInput.value = this.value; debouncedCalc(); });
+      ageInput.addEventListener('input', function () { ageRange.value = this.value; debouncedCalc(); });
+      heightRange.addEventListener('input', function () { heightInput.value = this.value; debouncedCalc(); });
+      heightInput.addEventListener('input', function () { heightRange.value = this.value; debouncedCalc(); });
+      weightRange.addEventListener('input', function () { weightInput.value = this.value; debouncedCalc(); });
+      weightInput.addEventListener('input', function () { weightRange.value = this.value; debouncedCalc(); });
+
+      function getGender() {
+        for (var i = 0; i < genderRadios.length; i++) {
+          if (genderRadios[i].checked) return genderRadios[i].value;
+        }
+        return 'male';
+      }
+
+      function compute() {
+        var gender = getGender();
+        var age = parseInt(ageInput.value, 10);
+        var height = parseFloat(heightInput.value);
+        var weight = parseFloat(weightInput.value);
+        var activityMultiplier = parseFloat(activitySelect.value);
+
+        if (isNaN(age) || isNaN(height) || isNaN(weight) || age < 15 || height < 120 || weight < 30) return;
+
+        // Mifflin-St Jeor equation
+        var bmr;
+        if (gender === 'male') {
+          bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+        } else {
+          bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+        }
+
+        var tdee = bmr * activityMultiplier;
+        var loseCal = tdee - 500;
+        var gainCal = tdee + 500;
+
+        // Protein recommendation: 0.8g/kg for sedentary, 1.6g/kg for active
+        var proteinPerKg = activityMultiplier <= 1.2 ? 0.8 : 1.6;
+        var protein = weight * proteinPerKg;
+
+        // Display results
+        document.getElementById('tdeeResult').textContent = Math.round(tdee).toLocaleString('en-IN') + ' kcal/day';
+        document.getElementById('bmrResult').textContent = Math.round(bmr).toLocaleString('en-IN') + ' kcal/day';
+        document.getElementById('loseResult').textContent = Math.round(loseCal).toLocaleString('en-IN') + ' kcal/day';
+        document.getElementById('gainResult').textContent = Math.round(gainCal).toLocaleString('en-IN') + ' kcal/day';
+        document.getElementById('proteinResult').textContent = Math.round(protein) + ' g/day (' + proteinPerKg + 'g/kg)';
+
+        resultBox.style.display = '';
+
+        // GA4 event
+        if (typeof gtag === 'function') {
+          gtag('event', 'calculate_calories');
+        }
+      }
+
+      var debouncedCalc = debounce(compute, 300);
+
+      // Auto-calculate on any input change
+      for (var i = 0; i < genderRadios.length; i++) {
+        genderRadios[i].addEventListener('change', compute);
+      }
+      activitySelect.addEventListener('change', compute);
+      calculateBtn.addEventListener('click', compute);
+
+      // Calculate on page load with defaults
+      compute();
+    })();
+  </script>
+</body>
+</html>

@@ -167,16 +167,11 @@
   <header class="site-header">
     <a href="/" class="logo"><span>Tools</span>Hub</a>
     <nav>
-      <a href="/tools/">All Tools</a>
+      <a href="/tools/">Tools</a>
+      <a href="/guides/">Guides</a>
       <a href="/pages/about.html">About</a>
     </nav>
   </header>
-
-  <!-- Cross-link Bar -->
-  <div class="cross-link-bar">
-    🔥 Check today's best deals on <a href="https://deals.akibsaify.in/" target="_blank" rel="noopener">DealDrops</a> — Top offers on Electronics, Fashion & more
-  </div>
-
   <div class="container">
 
     <!-- Breadcrumb -->
@@ -191,7 +186,7 @@
 
     <!-- Instant Answer (AEO) -->
     <div class="instant-answer" style="background:linear-gradient(135deg,#f0f7ff,#e8f4f8);border-left:4px solid var(--primary,#2563eb);padding:1rem 1.25rem;border-radius:0 8px 8px 0;margin-bottom:1.5rem;font-size:0.95rem;line-height:1.6;">
-      <strong>Quick Answer:</strong> On a gross salary of ₹10,00,000, the estimated income tax under the New Regime (2025-26) is approximately <strong>₹54,600</strong> after standard deduction and rebate. Calculate your exact tax below.
+      <strong>Quick Answer:</strong> On a gross salary of ₹10,00,000, income tax under the New Regime (FY 2025-26) is <strong>₹0</strong>, because taxable income after the ₹75,000 standard deduction is within the ₹12 lakh Section 87A limit. Calculate your exact tax below.
     </div>
 
     <!-- Tool Box -->
@@ -357,7 +352,7 @@
           </tbody>
         </table>
       </div>
-      <p><strong>Key difference:</strong> The new regime has more slabs with lower rates but does not allow most deductions. The old regime has fewer slabs with higher rates but lets you reduce taxable income through various deductions and exemptions. The break-even point depends on how much you can claim in deductions — typically, if your total deductions exceed &#8377;3.75 lakh, the old regime may work out better.</p>
+      <p><strong>Key difference:</strong> The new regime has more slabs with lower rates but does not allow most deductions. The old regime has fewer slabs with higher rates but lets you reduce taxable income through various deductions and exemptions. The break-even point depends on your salary and how much you can claim. For FY 2025-26, the old regime usually works out better only if your deductions, besides the standard deduction, are above about &#8377;5.4 lakh at a &#8377;15 lakh salary, or &#8377;8 lakh at &#8377;25 lakh or more.</p>
     </section>
 
     <!-- Tips to Save Tax -->
@@ -408,7 +403,7 @@
       <details class="faq-item">
         <summary>Is the new regime always better than the old regime?</summary>
         <div class="faq-answer">
-          <p>Not necessarily. The new regime works better if you do not have significant deductions to claim. However, if your total deductions under the old regime — including 80C, 80D, HRA, home loan interest (Section 24b), NPS (80CCD) and others — are substantial (typically more than &#8377;3.75 lakh to &#8377;4 lakh), the old regime may result in lower tax. The break-even depends on your income level and available deductions, which is why this calculator compares both regimes side by side.</p>
+          <p>Not necessarily. The new regime works better if you do not have significant deductions to claim. However, if your total deductions under the old regime — including 80C, 80D, HRA, home loan interest (Section 24b), NPS (80CCD) and others — are substantial (typically &#8377;5 lakh to &#8377;8 lakh, depending on your salary), the old regime may result in lower tax. The break-even depends on your income level and available deductions, which is why this calculator compares both regimes side by side.</p>
         </div>
       </details>
 
@@ -480,8 +475,6 @@
       <a href="/pages/disclaimer.html">Disclaimer</a>
     </div>
     <div class="footer-links" style="margin-top:8px;font-size:0.85rem;">
-      <a href="https://deals.akibsaify.in/" target="_blank" rel="noopener">DealDrops</a>
-      <a href="https://habits.akibsaify.in/" target="_blank" rel="noopener">HabitStack</a>
       <a href="https://akibsaify.in/" target="_blank" rel="noopener">akibsaify.in</a>
       <a href="https://www.youtube.com/@QuizDropDaily" target="_blank" rel="noopener">QuizDropDaily</a>
     </div>
@@ -593,6 +586,9 @@
         // New regime rebate 87A: if taxable income <= 12L, full rebate
         if (newTaxableIncome <= 1200000) {
           newBaseTax = 0;
+        } else {
+          // Marginal relief: tax cannot exceed the income above 12,00,000
+          newBaseTax = Math.min(newBaseTax, newTaxableIncome - 1200000);
         }
 
         var newCess = Math.round(newBaseTax * 0.04);
@@ -638,9 +634,6 @@
           winnerName = 'Either Regime (no difference)';
         }
 
-        document.getElementById('savingsAmount').textContent = formatINR(savings);
-        document.getElementById('savingsRegime').textContent = winnerName;
-
         if (savings === 0) {
           document.getElementById('savingsBanner').innerHTML = 'Both regimes result in the same tax: <span class="amount">' + formatINR(oldTotal) + '</span>';
         } else {
@@ -651,13 +644,7 @@
 
         // GA4 event
         if (typeof gtag === 'function') {
-          gtag('event', 'calculate_income_tax', {
-            gross_income: grossIncome,
-            age_group: age,
-            old_tax: oldTotal,
-            new_tax: newTotal,
-            winner: winnerName
-          });
+          gtag('event', 'calculate_income_tax');
         }
       }
 

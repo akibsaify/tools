@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discount Calculator — Calculate Sale Price & Savings Instantly | ToolsHub</title>
+  <meta name="description" content="Free online discount calculator. Enter the original price and discount percentage to instantly see the sale price, savings amount and effective discount. Supports double/stacked discounts.">
+  <meta name="keywords" content="discount calculator, sale price calculator, percentage off calculator, double discount calculator, stacked discount, MRP calculator, savings calculator, price after discount">
+  <meta name="author" content="Akib Saify">
+  <link rel="canonical" href="https://tools.akibsaify.in/tools/discount-calculator.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Discount Calculator — Calculate Sale Price & Savings Instantly | ToolsHub">
+  <meta property="og:description" content="Free online discount calculator. Enter the original price and discount percentage to see the final sale price and savings instantly.">
+  <meta property="og:url" content="https://tools.akibsaify.in/tools/discount-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolsHub">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://tools.akibsaify.in/images/og-default.svg">
+  <meta property="og:image:width" content="1200">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Discount Calculator — Calculate Sale Price & Savings Instantly | ToolsHub">
+  <meta name="twitter:description" content="Free online discount calculator with double discount support. See sale price and savings instantly.">
+
+  <!-- AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-6478161332276600">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZ9hjQ.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZSH9HJTRGT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZSH9HJTRGT');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6478161332276600" crossorigin="anonymous"></script>
+
+  <!-- Schema: WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Discount Calculator",
+    "url": "https://tools.akibsaify.in/tools/discount-calculator.html",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "description": "Free online discount calculator. Enter the original price and discount percentage to instantly see the sale price, savings amount and effective discount. Supports double/stacked discounts.",
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": [".instant-answer", "h1", ".faq-item summary"]
+    }
+  }
+  </script>
+
+  <!-- Schema: FAQ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I calculate discount on a product?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "To calculate the discount on a product, multiply the original price (MRP) by the discount percentage and divide by 100. For example, if a product costs Rs 5,000 and has a 20% discount, the discount amount is 5,000 x 20 / 100 = Rs 1,000, making the final price Rs 4,000."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a stacked or double discount?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A stacked or double discount is when two successive discounts are applied one after the other. For example, a store may offer 30% off and then an additional 10% off on the already discounted price. The second discount is applied to the reduced price, not the original MRP. So on a Rs 5,000 item: first discount of 30% gives Rs 3,500, then 10% off Rs 3,500 gives a final price of Rs 3,150 — which is a 37% total discount, not 40%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between MRP and sale price?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "MRP (Maximum Retail Price) is the highest price a seller can charge for a product in India, as printed on the packaging. The sale price is the actual price at which the product is sold after applying any discounts. A seller can sell below MRP but never above it. For example, if the MRP is Rs 2,000 and the store offers a 25% discount, the sale price is Rs 1,500."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I calculate discount percentage mentally?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "To quickly calculate common discounts mentally: for 10% off, just move the decimal one place left (Rs 1,500 becomes Rs 150 off). For 20%, double the 10% amount. For 25%, divide by 4. For 50%, simply halve the price. For 5%, find 10% and halve it. For odd percentages like 15%, add 10% and 5% together. These shortcuts help you verify sale prices while shopping."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is 30% + 20% discount the same as 50% discount?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No, stacked discounts of 30% + 20% are not the same as a flat 50% discount. When discounts are stacked, the second discount applies to the already reduced price. For a Rs 1,000 item: 30% off gives Rs 700, then 20% off Rs 700 gives Rs 560 (total discount of 44%). A flat 50% would give Rs 500. Stacked discounts always result in a smaller total discount than simply adding the two percentages."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do e-commerce sites show discounts on products?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "E-commerce sites like Amazon and Flipkart typically show the MRP with a strikethrough, the sale price in bold, and the discount percentage alongside. Some also offer additional discounts via bank offers, coupon codes or exchange deals which stack on top of the listed discount. Always check the final checkout price, as the effective discount may differ from the displayed percentage after all offers are applied."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Schema: BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tools.akibsaify.in/" },
+      { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://tools.akibsaify.in/tools/" },
+      { "@type": "ListItem", "position": 3, "name": "Discount Calculator", "item": "https://tools.akibsaify.in/tools/discount-calculator.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <a href="/" class="logo"><span>Tools</span>Hub</a>
+    <nav>
+      <a href="/tools/">Tools</a>
+      <a href="/guides/">Guides</a>
+      <a href="/pages/about.html">About</a>
+    </nav>
+  </header>
+  <div class="container">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> &rsaquo; <a href="/tools/">All Tools</a> &rsaquo; Discount Calculator
+    </nav>
+
+    <!-- Heading -->
+    <h1 style="font-size:1.6rem; font-weight:700; margin-top:20px;">Discount Calculator &mdash; Calculate Sale Price &amp; Savings Instantly</h1>
+    <p class="last-updated" style="color:var(--text-secondary); margin-bottom:4px;">Enter the original price and discount percentage to see the final sale price, savings and effective discount. Supports double/stacked discounts.</p>
+    <p class="last-updated">Last updated: December 2026</p>
+
+    <!-- Instant Answer (AEO) -->
+    <div class="instant-answer" style="background:linear-gradient(135deg,#f0f7ff,#e8f4f8);border-left:4px solid var(--primary,#2563eb);padding:1rem 1.25rem;border-radius:0 8px 8px 0;margin-bottom:1.5rem;font-size:0.95rem;line-height:1.6;">
+      <strong>Quick Answer:</strong> On an original price of &#8377;5,000 with a 20% discount, you save <strong>&#8377;1,000</strong> and the final sale price is <strong>&#8377;4,000</strong>. Calculate discount on any amount below.
+    </div>
+
+    <!-- Tool Box -->
+    <div class="tool-box">
+
+      <!-- Original Price -->
+      <div class="form-group">
+        <label for="originalPrice">Original Price (&#8377;)</label>
+        <div class="input-prefix">
+          <input type="number" id="originalPrice" value="5000" min="1" step="1" inputmode="numeric" style="min-height:44px;">
+        </div>
+      </div>
+
+      <!-- Discount Percentage -->
+      <div class="form-group">
+        <label for="discountPercent">Discount Percentage: <span id="discountDisplay" style="font-weight:700;color:var(--primary,#2563eb);">20%</span></label>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <input type="range" id="discountSlider" min="0" max="99" value="20" style="flex:1;min-height:44px;cursor:pointer;">
+          <input type="number" id="discountPercent" value="20" min="0" max="99" step="1" inputmode="numeric" style="width:80px;min-height:44px;text-align:center;">
+          <span style="font-size:0.95rem;font-weight:600;">%</span>
+        </div>
+      </div>
+
+      <!-- Double Discount Toggle -->
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;padding:8px 16px;border:1px solid var(--border);border-radius:var(--radius);user-select:none;">
+          <input type="checkbox" id="doubleDiscountToggle" style="width:20px;height:20px;">
+          <span>Enable Double Discount</span>
+          <span style="font-size:0.8rem;color:var(--text-secondary);margin-left:auto;">e.g., extra 10% off on already discounted price</span>
+        </label>
+      </div>
+
+      <!-- Second Discount (hidden by default) -->
+      <div class="form-group" id="secondDiscountGroup" style="display:none;">
+        <label for="secondDiscountPercent">Second Discount: <span id="secondDiscountDisplay" style="font-weight:700;color:var(--primary,#2563eb);">10%</span></label>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <input type="range" id="secondDiscountSlider" min="0" max="99" value="10" style="flex:1;min-height:44px;cursor:pointer;">
+          <input type="number" id="secondDiscountPercent" value="10" min="0" max="99" step="1" inputmode="numeric" style="width:80px;min-height:44px;text-align:center;">
+          <span style="font-size:0.95rem;font-weight:600;">%</span>
+        </div>
+      </div>
+
+      <!-- Calculate Button -->
+      <button class="btn-calculate" id="calculateBtn" type="button">Calculate Discount</button>
+    </div>
+
+    <!-- Results -->
+    <div class="result-box" id="resultBox" style="display:none;">
+      <div class="result-label">Final Sale Price</div>
+      <div class="result-main" id="finalPrice">--</div>
+      <div class="result-grid">
+        <div class="result-item">
+          <div class="val" id="discountAmount">--</div>
+          <div class="lbl">Discount Amount</div>
+        </div>
+        <div class="result-item">
+          <div class="val" id="youSave">--</div>
+          <div class="lbl">You Save</div>
+        </div>
+        <div class="result-item" id="secondDiscountRow" style="display:none;">
+          <div class="val" id="secondDiscountAmount">--</div>
+          <div class="lbl">Second Discount Amount</div>
+        </div>
+        <div class="result-item" id="effectiveRow" style="display:none;">
+          <div class="val" id="effectiveDiscount">--</div>
+          <div class="lbl">Effective Total Discount</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AdSense Ad -->
+    <div style="margin:1.5rem 0;text-align:center;">
+      <ins class="adsbygoogle"
+           style="display:block;min-height:100px"
+           data-ad-client="ca-pub-6478161332276600"
+           data-ad-slot="auto"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <!-- Share Buttons -->
+    <div class="share-buttons" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin:1.5rem 0;padding:1rem;background:#f8f9fa;border-radius:8px;align-items:center;">
+      <span style="font-weight:600;font-size:0.85rem;color:#555;margin-right:0.5rem;">Share:</span>
+      <a class="share-btn" onclick="window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(document.title+' '+window.location.href),'_blank')" style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:#25D366;color:#fff;border-radius:6px;font-size:0.8rem;font-weight:600;text-decoration:none;">WhatsApp</a>
+      <a class="share-btn" onclick="window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(document.title)+' &url='+encodeURIComponent(window.location.href),'_blank')" style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:#1DA1F2;color:#fff;border-radius:6px;font-size:0.8rem;font-weight:600;text-decoration:none;">Twitter</a>
+      <a class="share-btn" onclick="navigator.clipboard.writeText(window.location.href).then(function(){this.textContent='Copied!'}.bind(this))" style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:#6c757d;color:#fff;border-radius:6px;font-size:0.8rem;font-weight:600;text-decoration:none;">Copy Link</a>
+    </div>
+
+    <!-- How to Use -->
+    <section class="content-section">
+      <h2>How to Use This Discount Calculator</h2>
+      <p>This free online discount calculator helps you determine the final sale price and total savings on any purchase. Whether you are shopping during a sale, comparing offers on e-commerce sites, or verifying a store's advertised discount, follow these steps:</p>
+      <ol>
+        <li><strong>Enter the Original Price</strong> &mdash; Type the MRP or original price of the product. For example, enter 5,000 if the product's listed price is &#8377;5,000.</li>
+        <li><strong>Set the Discount Percentage</strong> &mdash; Use the slider or type the discount percentage directly. The slider goes from 0% to 99%. For instance, set it to 20% for a 20% off sale.</li>
+        <li><strong>Enable Double Discount (Optional)</strong> &mdash; If the store offers an additional discount on top of the first one (e.g., "extra 10% off on already 30% discounted price"), toggle the Double Discount switch and set the second percentage. This is common during festive sales and bank-specific offers.</li>
+        <li><strong>View Your Results</strong> &mdash; The calculator instantly shows the final sale price, total discount amount, savings percentage, and (for double discounts) the effective combined discount. Results update automatically as you change any input.</li>
+      </ol>
+    </section>
+
+    <!-- Formula Section -->
+    <section class="content-section">
+      <h2>Discount Calculation Formulas</h2>
+      <p>Understanding the math behind discounts helps you verify prices and spot genuine deals. Here are the formulas this calculator uses:</p>
+      <h3>Single Discount</h3>
+      <p style="text-align:center; font-size:1.05rem; font-weight:600; padding:16px; background:var(--bg-secondary); border-radius:var(--radius); margin:12px 0;">
+        Discount Amount = Original Price &times; (Discount% / 100)<br>
+        Final Price = Original Price &minus; Discount Amount
+      </p>
+      <p><strong>Example:</strong> For an item priced at &#8377;5,000 with 20% off: Discount = 5,000 &times; (20/100) = &#8377;1,000. Final Price = 5,000 &minus; 1,000 = <strong>&#8377;4,000</strong>.</p>
+
+      <h3>Double / Stacked Discount</h3>
+      <p style="text-align:center; font-size:1.05rem; font-weight:600; padding:16px; background:var(--bg-secondary); border-radius:var(--radius); margin:12px 0;">
+        Price After 1st Discount = Original &times; (1 &minus; D1/100)<br>
+        Final Price = Price After 1st &times; (1 &minus; D2/100)<br>
+        Effective Discount% = (1 &minus; Final / Original) &times; 100
+      </p>
+      <p><strong>Example:</strong> For &#8377;5,000 with 30% + 10% stacked: After 1st = 5,000 &times; 0.70 = &#8377;3,500. Final = 3,500 &times; 0.90 = <strong>&#8377;3,150</strong>. Effective discount = (1 &minus; 3,150/5,000) &times; 100 = <strong>37%</strong>, not 40%.</p>
+    </section>
+
+    <!-- Understanding Discounts -->
+    <section class="content-section">
+      <h2>Understanding Discounts While Shopping in India</h2>
+      <p>Discounts are everywhere &mdash; end-of-season sales, festive offers, flash deals on Amazon and Flipkart, bank-specific cashback offers and coupon codes. Knowing how discounts work helps you make smarter purchasing decisions and avoid misleading deals.</p>
+      <h3>MRP vs Sale Price vs Offer Price</h3>
+      <p>In India, the <strong>Maximum Retail Price (MRP)</strong> is the highest price a manufacturer can charge, as mandated by the Legal Metrology Act. The <strong>sale price</strong> is the discounted price offered by the retailer, which must always be at or below the MRP. The <strong>offer price</strong> may further include bank discounts, exchange offers or coupon deductions applied at checkout.</p>
+      <h3>Types of Discounts</h3>
+      <table class="formula-table">
+        <thead>
+          <tr><th>Discount Type</th><th>How It Works</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Flat Discount</strong></td><td>A fixed percentage off the MRP</td><td>20% off on &#8377;2,000 = &#8377;400 off</td></tr>
+          <tr><td><strong>Stacked Discount</strong></td><td>Two successive discounts applied sequentially</td><td>30% + 10% off &#8377;5,000 = &#8377;3,150 final</td></tr>
+          <tr><td><strong>Buy X Get Y</strong></td><td>Free items after buying a certain quantity</td><td>Buy 2 Get 1 Free = ~33% effective discount</td></tr>
+          <tr><td><strong>Cashback</strong></td><td>Percentage returned as credit/cash after payment</td><td>10% cashback up to &#8377;200 on SBI cards</td></tr>
+          <tr><td><strong>Coupon Code</strong></td><td>A code applied at checkout for extra discount</td><td>Use SAVE15 for 15% off</td></tr>
+        </tbody>
+      </table>
+      <p>Pro tip: When comparing two offers, always calculate the effective final price. A "30% + 20% off" deal sounds like 50% off but is actually only 44% off because the second discount applies to the already-reduced price.</p>
+    </section>
+
+    <!-- Quick Mental Math -->
+    <section class="content-section">
+      <h2>Quick Mental Math for Discounts</h2>
+      <p>Here are shortcuts to calculate common discounts in your head while shopping:</p>
+      <table class="formula-table">
+        <thead>
+          <tr><th>Discount</th><th>Mental Shortcut</th><th>Example (&#8377;1,200)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>10%</strong></td><td>Move decimal one place left</td><td>&#8377;120 off &rarr; &#8377;1,080</td></tr>
+          <tr><td><strong>20%</strong></td><td>Find 10%, then double it</td><td>&#8377;240 off &rarr; &#8377;960</td></tr>
+          <tr><td><strong>25%</strong></td><td>Divide by 4</td><td>&#8377;300 off &rarr; &#8377;900</td></tr>
+          <tr><td><strong>33%</strong></td><td>Divide by 3</td><td>&#8377;400 off &rarr; &#8377;800</td></tr>
+          <tr><td><strong>50%</strong></td><td>Halve the price</td><td>&#8377;600 off &rarr; &#8377;600</td></tr>
+          <tr><td><strong>75%</strong></td><td>Find 25% and pay only that</td><td>&#8377;900 off &rarr; &#8377;300</td></tr>
+        </tbody>
+      </table>
+      <p>For odd percentages like 15%, combine shortcuts: find 10% (&#8377;120) + 5% (&#8377;60) = &#8377;180 off. For 35%, find 25% + 10%. These mental calculations take seconds and help you verify checkout prices on the spot.</p>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+
+      <details class="faq-item">
+        <summary>How do I calculate discount on a product?</summary>
+        <div class="faq-answer">
+          <p>To calculate the discount on a product, multiply the original price (MRP) by the discount percentage and divide by 100. For example, if a product costs &#8377;5,000 and has a 20% discount, the discount amount is 5,000 &times; 20 / 100 = &#8377;1,000, making the final sale price &#8377;4,000. You can use this calculator to do this instantly for any price and percentage.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What is a stacked or double discount?</summary>
+        <div class="faq-answer">
+          <p>A stacked or double discount is when two successive discounts are applied one after the other. The second discount applies to the already-reduced price, not the original MRP. For example, a store may offer 30% off and then an additional 10% off on the discounted price. On a &#8377;5,000 item: the first 30% discount brings it to &#8377;3,500, then 10% off &#8377;3,500 gives a final price of &#8377;3,150 &mdash; which is a 37% total effective discount, not 40%. This is common during festive sales and bank-specific offers.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What is the difference between MRP and sale price?</summary>
+        <div class="faq-answer">
+          <p>MRP (Maximum Retail Price) is the highest price a seller can legally charge for a product in India, as printed on the packaging under the Legal Metrology Act. The sale price is the actual price at which the product is sold after applying any discounts. A seller can sell below MRP but never above it. For example, if the MRP is &#8377;2,000 and the store offers a 25% discount, the sale price is &#8377;1,500. On e-commerce sites, the MRP is usually shown with a strikethrough next to the discounted sale price.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How can I calculate discount percentage mentally?</summary>
+        <div class="faq-answer">
+          <p>To quickly calculate common discounts mentally: for 10% off, just move the decimal one place left (&#8377;1,500 becomes &#8377;150 off). For 20%, double the 10% amount. For 25%, divide by 4. For 50%, simply halve the price. For 5%, find 10% and halve it. For odd percentages like 15%, combine 10% and 5% together. For 33%, divide by 3. These shortcuts help you verify sale prices while shopping without needing a calculator.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Is 30% + 20% discount the same as 50% discount?</summary>
+        <div class="faq-answer">
+          <p>No, stacked discounts of 30% + 20% are not the same as a flat 50% discount. When discounts are stacked, the second discount applies to the already-reduced price. For a &#8377;1,000 item: 30% off gives &#8377;700, then 20% off &#8377;700 gives &#8377;560 (total savings of &#8377;440, which is a 44% effective discount). A flat 50% discount would give &#8377;500. Stacked discounts always result in a smaller total discount than simply adding the two percentages together.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do e-commerce sites show discounts on products?</summary>
+        <div class="faq-answer">
+          <p>E-commerce sites like Amazon and Flipkart typically show the MRP with a strikethrough, the sale price in bold, and the discount percentage alongside (e.g., "&#8377;1,999 <s>&#8377;2,999</s> 33% off"). Some also offer additional discounts via bank offers (e.g., 10% instant discount on HDFC cards), coupon codes, exchange deals, or no-cost EMI options which stack on top of the listed discount. Always check the final checkout price, as the effective discount may differ from the displayed percentage after all offers are applied.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- AdSense Ad -->
+    <div style="margin:1.5rem 0;text-align:center;">
+      <ins class="adsbygoogle"
+           style="display:block;min-height:100px"
+           data-ad-client="ca-pub-6478161332276600"
+           data-ad-slot="auto"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <!-- Related Tools -->
+    <section class="content-section">
+      <h2>Related Calculators</h2>
+      <div class="related-tools">
+        <a href="/tools/percentage-calculator.html" class="related-tool-card">
+          <div class="rtc-title">Percentage Calculator</div>
+          <div class="rtc-desc">Calculate percentages, increases, decreases and differences.</div>
+        </a>
+        <a href="/tools/gst-calculator.html" class="related-tool-card">
+          <div class="rtc-title">GST Calculator</div>
+          <div class="rtc-desc">Add or remove GST at any Indian tax slab with CGST/SGST split.</div>
+        </a>
+        <a href="/tools/emi-calculator.html" class="related-tool-card">
+          <div class="rtc-title">EMI Calculator</div>
+          <div class="rtc-desc">Calculate monthly EMI for home loans, car loans and personal loans.</div>
+        </a>
+        <a href="/tools/electricity-bill-calculator.html" class="related-tool-card">
+          <div class="rtc-title">Electricity Bill Calculator</div>
+          <div class="rtc-desc">Estimate your monthly electricity bill based on appliance usage.</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="content-section">
+        <h2>Recommended Resources</h2>
+        <p>Hand-picked books and guides to help you shop smarter and save more.</p>
+        <div class="related-tools">
+            <a href="https://www.amazon.in/s?k=deals+coupon+books&tag=mas03ad-21" target="_blank" rel="noopener noreferrer" class="related-tool-card">
+                <div class="rtc-title">Deals & Coupon Books</div>
+                <div class="rtc-desc">Discover books on finding the best deals, coupons and saving strategies.</div>
+            </a>
+            <a href="https://www.amazon.in/s?k=shopping+guides+india&tag=mas03ad-21" target="_blank" rel="noopener noreferrer" class="related-tool-card">
+                <div class="rtc-title">Shopping Guides India</div>
+                <div class="rtc-desc">Smart shopping guides to help you make informed buying decisions in India.</div>
+            </a>
+        </div>
+        <p style="font-size: 0.85rem; color: #888; margin-top: 1rem;">As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.</p>
+    </section>
+
+  </div><!-- /.container -->
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="/pages/about.html">About</a>
+      <a href="/pages/privacy-policy.html">Privacy Policy</a>
+      <a href="/pages/disclaimer.html">Disclaimer</a>
+    </div>
+    <div class="footer-links" style="margin-top:8px;font-size:0.85rem;">
+      <a href="https://akibsaify.in/" target="_blank" rel="noopener">akibsaify.in</a>
+      <a href="https://www.youtube.com/@QuizDropDaily" target="_blank" rel="noopener">QuizDropDaily</a>
+    </div>
+    <p>&copy; <span id="footerYear"></span> ToolsHub. Built by <a href="https://akibsaify.in" target="_blank" rel="noopener">Akib Saify</a>.</p>
+  </footer>
+
+  <script src="/assets/js/utils.js"></script>
+  <script>
+    (function () {
+      // Dynamic footer year
+      document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+      // DOM references
+      var originalPriceInput = document.getElementById('originalPrice');
+      var discountSlider = document.getElementById('discountSlider');
+      var discountPercent = document.getElementById('discountPercent');
+      var discountDisplay = document.getElementById('discountDisplay');
+      var doubleDiscountToggle = document.getElementById('doubleDiscountToggle');
+      var secondDiscountGroup = document.getElementById('secondDiscountGroup');
+      var secondDiscountSlider = document.getElementById('secondDiscountSlider');
+      var secondDiscountPercent = document.getElementById('secondDiscountPercent');
+      var secondDiscountDisplay = document.getElementById('secondDiscountDisplay');
+      var calculateBtn = document.getElementById('calculateBtn');
+      var resultBox = document.getElementById('resultBox');
+
+      // Sync slider and number input for first discount
+      discountSlider.addEventListener('input', function () {
+        discountPercent.value = this.value;
+        discountDisplay.textContent = this.value + '%';
+        debouncedCalc();
+      });
+      discountPercent.addEventListener('input', function () {
+        var val = Math.min(99, Math.max(0, parseInt(this.value) || 0));
+        discountSlider.value = val;
+        discountDisplay.textContent = val + '%';
+        debouncedCalc();
+      });
+
+      // Sync slider and number input for second discount
+      secondDiscountSlider.addEventListener('input', function () {
+        secondDiscountPercent.value = this.value;
+        secondDiscountDisplay.textContent = this.value + '%';
+        debouncedCalc();
+      });
+      secondDiscountPercent.addEventListener('input', function () {
+        var val = Math.min(99, Math.max(0, parseInt(this.value) || 0));
+        secondDiscountSlider.value = val;
+        secondDiscountDisplay.textContent = val + '%';
+        debouncedCalc();
+      });
+
+      // Toggle double discount
+      doubleDiscountToggle.addEventListener('change', function () {
+        secondDiscountGroup.style.display = this.checked ? '' : 'none';
+        document.getElementById('secondDiscountRow').style.display = this.checked ? '' : 'none';
+        document.getElementById('effectiveRow').style.display = this.checked ? '' : 'none';
+        compute();
+      });
+
+      function compute() {
+        var original = parseFloat(originalPriceInput.value);
+        var d1 = parseFloat(discountPercent.value);
+
+        if (isNaN(original) || original <= 0 || isNaN(d1) || d1 < 0) return;
+
+        var firstDiscountAmt = original * d1 / 100;
+        var priceAfterFirst = original - firstDiscountAmt;
+        var finalPrice = priceAfterFirst;
+        var secondDiscountAmt = 0;
+        var isDouble = doubleDiscountToggle.checked;
+
+        if (isDouble) {
+          var d2 = parseFloat(secondDiscountPercent.value);
+          if (isNaN(d2) || d2 < 0) d2 = 0;
+          secondDiscountAmt = priceAfterFirst * d2 / 100;
+          finalPrice = priceAfterFirst - secondDiscountAmt;
+        }
+
+        var totalSaved = original - finalPrice;
+        var savePercent = original > 0 ? (totalSaved / original * 100) : 0;
+
+        document.getElementById('finalPrice').textContent = formatINR(finalPrice);
+        document.getElementById('discountAmount').textContent = formatINR(isDouble ? firstDiscountAmt : totalSaved);
+        document.getElementById('youSave').textContent = savePercent.toFixed(1) + '%';
+
+        if (isDouble) {
+          document.getElementById('secondDiscountAmount').textContent = formatINR(secondDiscountAmt);
+          document.getElementById('effectiveDiscount').textContent = savePercent.toFixed(1) + '%';
+          document.getElementById('secondDiscountRow').style.display = '';
+          document.getElementById('effectiveRow').style.display = '';
+        } else {
+          document.getElementById('secondDiscountRow').style.display = 'none';
+          document.getElementById('effectiveRow').style.display = 'none';
+        }
+
+        resultBox.style.display = '';
+
+        // GA4 event
+        if (typeof gtag === 'function') {
+          gtag('event', 'calculate_discount');
+        }
+      }
+
+      var debouncedCalc = debounce(compute, 300);
+
+      // Auto-calculate on any input change
+      originalPriceInput.addEventListener('input', debouncedCalc);
+      calculateBtn.addEventListener('click', compute);
+
+      // Calculate on page load with defaults
+      compute();
+    })();
+  </script>
+</body>
+</html>

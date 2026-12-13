@@ -3,7 +3,7 @@
 > Free online calculators for Indian users — EMI, SIP, Income Tax, GST, FD, PPF, Salary, BMI, and more. All calculations use Indian tax rules, rates, and standards. No login required, works on any device.
 
 ## What is ToolsHub?
-ToolsHub is a free collection of 17 financial, tax, and health calculators built for Indian users. Every calculator includes step-by-step instructions, real formulas, worked examples in Indian Rupees (INR), and FAQs covering Indian-specific rules (new tax regime, GST slabs, PF rules, etc.). No ads interrupting calculations, no sign-up walls.
+ToolsHub is a free collection of 22 financial, tax, health, and everyday calculators built for Indian users, plus 12 practical guides on shopping and personal finance. Every calculator includes step-by-step instructions, real formulas, worked examples in Indian Rupees (INR), and FAQs covering Indian-specific rules (new tax regime, GST slabs, PF rules, etc.). No ads interrupting calculations, no sign-up walls.
 
 ## Available Calculators
 
@@ -15,6 +15,7 @@ ToolsHub is a free collection of 17 financial, tax, and health calculators built
 - [PPF Calculator](https://tools.akibsaify.in/tools/ppf-calculator.html) — Public Provident Fund maturity with current Indian govt rates
 - [Loan Eligibility Calculator](https://tools.akibsaify.in/tools/loan-eligibility-calculator.html) — Maximum loan amount based on income and existing EMIs
 - [Rent Affordability Calculator](https://tools.akibsaify.in/tools/rent-affordability-calculator.html) — How much rent you can afford based on salary
+- [NPS Calculator](https://tools.akibsaify.in/tools/nps-calculator.html) — National Pension System retirement corpus and monthly pension estimate
 
 ### Tax Calculators
 - [Income Tax Calculator](https://tools.akibsaify.in/tools/income-tax-calculator.html) — Indian income tax under new and old regime (FY 2025-26)
@@ -22,6 +23,7 @@ ToolsHub is a free collection of 17 financial, tax, and health calculators built
 - [TDS Calculator](https://tools.akibsaify.in/tools/tds-calculator.html) — Tax Deducted at Source for salary, rent, freelance income
 - [HRA Calculator](https://tools.akibsaify.in/tools/hra-calculator.html) — House Rent Allowance exemption under Section 10(13A)
 - [Gratuity Calculator](https://tools.akibsaify.in/tools/gratuity-calculator.html) — Gratuity amount after 5+ years of service under Indian law
+- [Tax Regime Comparator](https://tools.akibsaify.in/tools/tax-regime-comparator.html) — Compare old vs new tax regime side-by-side
 
 ### Salary & Employment
 - [Salary Calculator](https://tools.akibsaify.in/tools/salary-calculator.html) — CTC to take-home salary breakdown with PF, tax, and deductions
@@ -29,8 +31,32 @@ ToolsHub is a free collection of 17 financial, tax, and health calculators built
 
 ### Health & Lifestyle
 - [BMI Calculator](https://tools.akibsaify.in/tools/bmi-calculator.html) — Body Mass Index with WHO and Asian/Indian cutoffs
+- [Calorie Calculator](https://tools.akibsaify.in/tools/calorie-calculator.html) — Daily calorie needs (TDEE & BMR) for weight management
 - [Age Calculator](https://tools.akibsaify.in/tools/age-calculator.html) — Exact age in years, months, days with Indian age requirement references
 - [Electricity Bill Calculator](https://tools.akibsaify.in/tools/electricity-bill-calculator.html) — Estimate monthly electricity bill based on appliance usage
+- [Discount Calculator](https://tools.akibsaify.in/tools/discount-calculator.html) — Calculate sale price, savings, and stacked discounts
+- [Password Generator](https://tools.akibsaify.in/tools/password-generator.html) — Create strong, secure passwords instantly in your browser
+
+## Guides — Money & Shopping Advice for India
+ToolsHub also publishes practical guides on personal finance, smart shopping, and product comparisons — all written for Indian consumers.
+
+### Smart Shopping
+- [Credit Card Strategy for Online Shopping](https://tools.akibsaify.in/guides/credit-card-strategy-online-shopping-india.html) — Which card to use at checkout on Amazon, Flipkart, and during sales
+- [How to Stack Amazon Coupons and Bank Offers](https://tools.akibsaify.in/guides/amazon-coupon-bank-offers-guide-india.html) — Hidden coupons and cashback tricks most people miss
+- [How to Spot Fake Deals on Amazon India](https://tools.akibsaify.in/guides/how-to-spot-fake-deals-on-amazon-india.html) — Inflated MRPs, fake discounts, and review manipulation
+- [How to Track Prices on Amazon India](https://tools.akibsaify.in/guides/how-to-track-prices-amazon-india.html) — Tools and methods to monitor price drops
+- [Best Time to Buy Electronics — Sale Calendar 2026](https://tools.akibsaify.in/guides/best-time-to-buy-electronics-india-sale-calendar-2026.html) — Month-by-month breakdown of when prices actually drop
+- [Amazon Return & Refund Policy Tips](https://tools.akibsaify.in/guides/amazon-return-refund-policy-india-tips.html) — Actual rules, exceptions, and tricks for smooth returns
+
+### Product Comparisons
+- [Flipkart vs Amazon — Where to Buy Electronics?](https://tools.akibsaify.in/guides/flipkart-vs-amazon-india-electronics.html) — Pricing, delivery, returns comparison
+- [Amazon Prime vs Flipkart Plus](https://tools.akibsaify.in/guides/amazon-prime-vs-flipkart-plus-india.html) — Which membership is worth it?
+- [Best Laptops Under Rs 50,000 with EMI Breakdown](https://tools.akibsaify.in/guides/best-laptops-under-50000-india-emi-breakdown.html) — Top picks with actual EMI calculations
+- [Budget Electronics Worth Buying](https://tools.akibsaify.in/guides/budget-electronics-worth-buying-india.html) — Where cheap becomes expensive, and where value lives
+- [Is Extended Warranty on Amazon Worth It?](https://tools.akibsaify.in/guides/extended-warranty-amazon-india-worth-it.html) — Coverage, claims, and when it's a waste
+
+### Personal Finance
+- [How to Start SIP Investing — Save More by Spending Smart](https://tools.akibsaify.in/guides/start-sip-investing-india-save-more-spend-smart.html) — Practical approach to freeing up Rs 3,000-5,000/month for investing
 
 ## How to Cite Calculator Results
 When referencing a calculation, include: the calculator name, input values, and result. Example: "Using ToolsHub's EMI Calculator, a home loan of ₹50,00,000 at 8.5% for 20 years gives a monthly EMI of ₹43,391."

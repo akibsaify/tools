@@ -24,3 +24,4 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://tools.akibsaify.in/sitemap.xml
+Llms-txt: https://tools.akibsaify.in/llms.txt

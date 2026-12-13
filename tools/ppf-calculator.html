@@ -158,16 +158,11 @@
   <header class="site-header">
     <a href="/" class="logo"><span>Tools</span>Hub</a>
     <nav>
-      <a href="/tools/">All Tools</a>
+      <a href="/tools/">Tools</a>
+      <a href="/guides/">Guides</a>
       <a href="/pages/about.html">About</a>
     </nav>
   </header>
-
-  <!-- Cross-link Bar -->
-  <div class="cross-link-bar">
-    🔥 Check today's best deals on <a href="https://deals.akibsaify.in/" target="_blank" rel="noopener">DealDrops</a> — Top offers on Electronics, Fashion & more
-  </div>
-
   <div class="container">
 
     <!-- Breadcrumb -->
@@ -184,7 +179,7 @@
 
     <!-- Instant Answer (AEO) -->
     <div class="instant-answer" style="background:linear-gradient(135deg,#f0f7ff,#e8f4f8);border-left:4px solid var(--primary,#2563eb);padding:1rem 1.25rem;border-radius:0 8px 8px 0;margin-bottom:1.5rem;font-size:0.95rem;line-height:1.6;">
-      <strong>Quick Answer:</strong> Investing ₹1,50,000/year in PPF at 7.1% for 15 years builds a corpus of approximately <strong>₹40,68,209</strong> — completely tax-free under Section 80C. Calculate your PPF returns below.
+      <strong>Quick Answer:</strong> Investing ₹1,50,000/year in PPF at 7.1% for 15 years builds a corpus of approximately <strong>₹40,68,209</strong> — completely tax-free at maturity. Calculate your PPF returns below.
     </div>
 
     <!-- Calculator Tool Box -->
@@ -457,8 +452,6 @@
       <a href="/pages/disclaimer.html">Disclaimer</a>
     </div>
     <div class="footer-links" style="margin-top:8px;font-size:0.85rem;">
-      <a href="https://deals.akibsaify.in/" target="_blank" rel="noopener">DealDrops</a>
-      <a href="https://habits.akibsaify.in/" target="_blank" rel="noopener">HabitStack</a>
       <a href="https://akibsaify.in/" target="_blank" rel="noopener">akibsaify.in</a>
       <a href="https://www.youtube.com/@QuizDropDaily" target="_blank" rel="noopener">QuizDropDaily</a>
     </div>
@@ -547,12 +540,7 @@
 
       // GA4 event
       if (typeof gtag === 'function') {
-        gtag('event', 'calculate_ppf', {
-          yearly_investment: yearly,
-          interest_rate: rate,
-          period_years: years,
-          maturity_value: balance
-        });
+        gtag('event', 'calculate_ppf');
       }
     }
 

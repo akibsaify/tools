@@ -158,16 +158,11 @@
   <header class="site-header">
     <a href="/" class="logo"><span>Tools</span>Hub</a>
     <nav>
-      <a href="/tools/">All Tools</a>
+      <a href="/tools/">Tools</a>
+      <a href="/guides/">Guides</a>
       <a href="/pages/about.html">About</a>
     </nav>
   </header>
-
-  <!-- Cross-link Bar -->
-  <div class="cross-link-bar">
-    🔥 Check today's best deals on <a href="https://deals.akibsaify.in/" target="_blank" rel="noopener">DealDrops</a> — Top offers on Electronics, Fashion & more
-  </div>
-
   <div class="container">
 
     <!-- Breadcrumb -->
@@ -395,37 +390,22 @@
       </div>
     </section>
 
-    <!-- Related Deals from DealDrops -->
-    <section class="content-section deals-section">
-        <h2>💰 Smart Deals for Investors</h2>
-        <p>Planning your investments? These deals can help you save more and invest the difference.</p>
-        <div class="deals-grid">
-            <a href="https://deals.akibsaify.in/electronics/" target="_blank" rel="noopener" class="deal-card">
-                <div class="deal-icon">💻</div>
-                <div>
-                    <div class="deal-title">Electronics Deals</div>
-                    <div class="deal-desc">Save on laptops, phones & gadgets — invest what you save via SIP.</div>
-                    <div class="deal-cta">View deals on DealDrops →</div>
-                </div>
-            </a>
-            <a href="https://deals.akibsaify.in/guides/best-time-to-buy-electronics-india-sale-calendar-2026/" target="_blank" rel="noopener" class="deal-card">
-                <div class="deal-icon">📅</div>
-                <div>
-                    <div class="deal-title">When to Buy — Sale Calendar 2026</div>
-                    <div class="deal-desc">Time your purchases with major sales to maximize savings.</div>
-                    <div class="deal-cta">Read the guide →</div>
-                </div>
-            </a>
-            <a href="https://deals.akibsaify.in/guides/credit-card-strategy-online-shopping-india/" target="_blank" rel="noopener" class="deal-card">
-                <div class="deal-icon">💳</div>
-                <div>
-                    <div class="deal-title">Credit Card Strategy for Shopping</div>
-                    <div class="deal-desc">Use the right card to earn cashback and invest the rewards.</div>
-                    <div class="deal-cta">Read the guide →</div>
-                </div>
-            </a>
-        </div>
-    </section>
+    <!-- Related Guides -->
+    <div style="max-width: 700px; margin: 2rem auto; padding: 0 20px;">
+      <h2 style="font-size: 1rem; font-weight: 700; margin-bottom: 12px;">Related Guides</h2>
+      <div class="related-tools-grid" style="padding:0;">
+        <a href="/guides/start-sip-investing-india-save-more-spend-smart.html" class="tool-card" style="padding:16px;">
+          <div class="tc-icon">📈</div>
+          <div class="tc-title">How to Start SIP Investing in India</div>
+          <div class="tc-desc">A practical approach to freeing up ₹3,000-5,000/month</div>
+        </a>
+        <a href="/guides/credit-card-strategy-online-shopping-india.html" class="tool-card" style="padding:16px;">
+          <div class="tc-icon">💳</div>
+          <div class="tc-title">Credit Card Strategy for Online Shopping</div>
+          <div class="tc-desc">Save thousands with the right card at checkout</div>
+        </a>
+      </div>
+    </div>
 
     <section class="content-section">
         <h2>📚 Recommended Resources</h2>
@@ -453,8 +433,6 @@
       <a href="/pages/disclaimer.html">Disclaimer</a>
     </div>
     <div class="footer-links" style="margin-top:8px;font-size:0.85rem;">
-      <a href="https://deals.akibsaify.in/" target="_blank" rel="noopener">DealDrops</a>
-      <a href="https://habits.akibsaify.in/" target="_blank" rel="noopener">HabitStack</a>
       <a href="https://akibsaify.in/" target="_blank" rel="noopener">akibsaify.in</a>
       <a href="https://www.youtube.com/@QuizDropDaily" target="_blank" rel="noopener">QuizDropDaily</a>
     </div>
@@ -511,12 +489,7 @@
 
       // GA4 event
       if (typeof gtag === 'function') {
-        gtag('event', 'calculate_sip', {
-          monthly_investment: monthly,
-          annual_return: rate,
-          period_years: years,
-          future_value: futureValue
-        });
+        gtag('event', 'calculate_sip');
       }
     }
 

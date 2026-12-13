@@ -1091,10 +1091,214 @@ a:hover { color: var(--brand-dark); }
   border: 0;
 }
 
+/* ── GUIDE ARTICLE ── */
+.guide-hero {
+  background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+  padding: 80px 20px 48px;
+  text-align: center;
+  color: #fff;
+}
+
+.guide-hero .breadcrumb { color: rgba(255,255,255,0.6); padding-bottom: 12px; }
+.guide-hero .breadcrumb a { color: rgba(255,255,255,0.7); text-decoration: none; }
+.guide-hero .breadcrumb a:hover { color: #fff; }
+
+.guide-hero__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--brand);
+  margin-bottom: 12px;
+}
+
+.guide-hero__title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.25;
+  max-width: 700px;
+  margin: 0 auto 12px;
+  letter-spacing: -0.02em;
+}
+
+.guide-hero__meta {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.6);
+}
+.guide-hero__meta a { color: #fff; }
+
+.guide-body {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text);
+}
+
+.guide-body h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 2rem 0 0.75rem;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.guide-body h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.5rem;
+  color: var(--text);
+}
+
+.guide-body p { margin-bottom: 1rem; }
+
+.guide-body ul, .guide-body ol {
+  margin: 0 0 1rem 1.25rem;
+}
+
+.guide-body li { margin-bottom: 0.4rem; }
+
+.guide-body strong { font-weight: 600; color: var(--text); }
+
+.guide-body a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.guide-body a:hover { color: var(--brand-dark); }
+
+.guide-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.88rem;
+}
+
+.guide-body th, .guide-body td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.guide-body th {
+  font-weight: 600;
+  background: var(--bg-secondary);
+  color: var(--text);
+}
+
+.guide-body blockquote {
+  border-left: 3px solid var(--brand);
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  background: var(--bg-secondary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.guide-body code {
+  background: var(--bg-secondary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.guide-body hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+.guide-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--brand);
+  color: #fff;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background var(--duration) var(--ease);
+}
+.guide-cta:hover { background: var(--brand-dark); color: #fff; }
+
+.related-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  max-width: 720px;
+  margin: 1rem auto 2rem;
+  padding: 0 20px;
+}
+
+.related-tools-grid .tool-card { padding: 16px; }
+
+.guide-card {
+  display: block;
+  padding: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  color: var(--text);
+  transition: all var(--duration-md) var(--ease);
+}
+
+.guide-card:hover {
+  border-color: var(--brand);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.guide-card__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand);
+  margin-bottom: 6px;
+}
+
+.guide-card__title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.guide-card__desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.guide-card__meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+@media (min-width: 768px) {
+  .guide-hero { padding: 100px 28px 56px; }
+  .guide-hero__title { font-size: 2.2rem; }
+  .guide-body { padding: 40px 28px 56px; }
+}
+
 /* ── PERFORMANCE: CLS & Rendering ── */
 ins.adsbygoogle { min-height: 100px; }
 
 .site-footer, .faq-section, .related-tools {
   content-visibility: auto;
   contain-intrinsic-size: auto 300px;
+}
+
+/* Wide tables scroll inside their own box on phones instead of pushing the page sideways */
+@media (max-width: 640px) {
+  .formula-table, .bmi-table, .guide-body table {
+    display: block;
+    overflow-x: auto;
+  }
 }
