@@ -1,5 +1,5 @@
 /* Keeps the planner working offline. Always tries the network first, so visitors get updates at once. */
-const CACHE = 'planner-v1';
+const CACHE = 'planner-v2';
 const FILES = ['/planner/', '/planner/icon.svg', '/assets/css/style.css', '/assets/css/planner.css', '/assets/js/utils.js', '/assets/js/ads.js', '/assets/js/salary-engine.js', '/assets/js/planner.js'];
 
 self.addEventListener('install', event => {

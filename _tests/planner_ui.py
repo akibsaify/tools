@@ -47,10 +47,10 @@ def number(text):
 with sync_playwright() as p:
     browser = p.chromium.launch()
 
-    def fresh(width=1280, height=900, scheme="light", workers="block", **kw):
+    def fresh(width=1280, height=900, scheme="light", workers="block", today="2026-12-25", **kw):
         ctx = browser.new_context(viewport={"width": width, "height": height}, color_scheme=scheme, service_workers=workers, **kw)
         ctx.route(re.compile(r"^https?://(?!localhost)"), lambda r: r.abort())
-        ctx.add_init_script("window.__plannerToday = '2026-12-25T10:00:00';")
+        ctx.add_init_script(f"window.__plannerToday = '{today}T10:00:00';")
         page = ctx.new_page()
         page.problems = []
         page.on("pageerror", lambda e: page.problems.append(str(e)))
@@ -65,6 +65,13 @@ with sync_playwright() as p:
         # ---------- First visit ----------
         ctx, page = fresh()
         page.goto(URL)
+        check("opens on the January question", page.inner_text("h1") == "Will your pay drop in January?" and page.is_visible("#panel-march"))
+        first = page.inner_text("#marchVerdict")
+        ex = "{ctc:1800000,variable:150000,rent:25000,city:'Bengaluru',other80C:50000,healthSelf:20000,profTax:2400}"
+        lost = page.evaluate("(() => { const s = %s, o = p => ({regime:'old', proofs:p, proofMonth:9, paidMonths:8}); return Math.round(SalaryEngine.monthPlan(s, o(true)).rows[9].inHand - SalaryEngine.monthPlan(s, o(false)).rows[9].inHand) })()" % ex)
+        check("before they pick a regime, it answers for both", "It depends" in first and f"{number(first.split('handed in:')[1].split('less')[0])}" == str(lost) and "no drop" in first, first)
+        check("tells people who are not sure which regime they are on", "never chose" in page.inner_text("#regimeHint"))
+        tab(page, "take")
         hero = number(page.inner_text("#heroValue"))
         engine = page.evaluate("Math.round(SalaryEngine.evaluate({ctc:1800000,variable:150000,rent:25000,city:'Bengaluru',other80C:50000,healthSelf:20000,profTax:2400}).inHand)")
         check("shows the example's take-home", hero == engine and hero > 100000, f"{hero} vs {engine}")
@@ -94,21 +101,33 @@ with sync_playwright() as p:
         page.fill("#variable", "300000")
         page.fill("#rent", "60000")
         page.select_option("#city", "Mumbai")
-        page.click("summary:has-text('Tax savings you already have')")
+        page.check("input[name=planRegime][value=old]", force=True)
+        check("choosing Old opens the savings boxes", page.is_visible("#other80C"))
         for field, value in (("other80C", "114000"), ("ownNps", "50000"), ("healthSelf", "25000"), ("healthParents", "50000")):
             page.fill("#" + field, value)
         page.check("#parentsSenior")
         tab(page, "march")
-        check("new regime: nothing to prove", "Nothing to hand in" in page.inner_text("#marchVerdict"))
+        page.check("input[name=planRegime][value=new]", force=True)
+        page.wait_for_timeout(60)
+        check("new regime: a plain no", page.inner_text("#marchVerdict h3").startswith("No.") and not page.is_visible("#proofWhen"), page.inner_text("#marchVerdict"))
+        check("new regime: still told what else can cut pay", "bonus" in page.inner_text(".reasons") and "₹1,800 to ₹3,000" in page.inner_text(".reasons"))
+        page.click("button[data-open=planBonus]")
+        check("the bonus link opens the right box", page.evaluate("document.activeElement.id") == "planBonus")
         check("new regime: no proof list", not page.is_visible("#proofBlock"))
         page.check("input[name=planRegime][value=old]", force=True)
         page.wait_for_timeout(60)
         verdict = page.inner_text("#marchVerdict h3")
-        check("old regime: warns of the January drop", "Hand in your proofs" in verdict and "January to March" in verdict, verdict)
-        drop = number(verdict.split("drops by")[1])
+        check("old regime: a plain yes, with the amount", verdict.startswith("Yes, by ₹") and "unless you hand in your proofs" in verdict, verdict)
+        drop = number(verdict)
         truth = page.evaluate("""(() => { const s = JSON.parse(localStorage.getItem('toolshub-planner-v1')).me, o = p => ({regime:'old', proofs:p, proofMonth:9, paidMonths:8});
             return Math.round(SalaryEngine.monthPlan(s, o(true)).rows[9].inHand - SalaryEngine.monthPlan(s, o(false)).rows[9].inHand) })()""")
         check("the drop matches the engine", abs(drop - truth) <= 1 and drop > 50000, f"{drop} vs {truth}")
+        page.select_option("#proofMonth", "10")
+        page.wait_for_timeout(60)
+        later = page.inner_text("#marchVerdict h3")
+        check("a later proof month means a bigger monthly cut", "February to March" in later and number(later) > drop * 1.4, later)
+        page.select_option("#proofMonth", "9")
+        page.wait_for_timeout(60)
         check("lists the proofs that apply", page.locator("#proofList li").count() == 5, page.locator("#proofList li").count())
         check("last payslip defaults to November on 25 December", page.input_value("#lastPayslip") == "7", page.input_value("#lastPayslip"))
         page.locator("#proofList input").first.check()
@@ -139,7 +158,7 @@ with sync_playwright() as p:
         # ---------- Keyboard ----------
         page.focus("#tab-offers")
         page.keyboard.press("ArrowRight")
-        check("arrow keys move between tabs", page.evaluate("document.activeElement.id") == "tab-take" and page.is_visible("#panel-take"))
+        check("arrow keys move between tabs", page.evaluate("document.activeElement.id") == "tab-march" and page.is_visible("#panel-march"))
 
         # ---------- Shared link ----------
         link = page.evaluate("""async () => { let got; navigator.clipboard.writeText = async t => { got = t }; document.getElementById('copyLink').click(); await new Promise(r => setTimeout(r, 80)); return got }""")
@@ -164,6 +183,7 @@ with sync_playwright() as p:
         ctx2.close()
 
         # ---------- Clear ----------
+        tab(page, "take")
         page.click("#clearAll")
         page.wait_for_timeout(60)
         check("clearing removes the stored numbers from view", page.input_value("#ctc") == "" and page.is_visible(".empty-note") and not page.is_visible("#heroValue"))
@@ -191,6 +211,24 @@ with sync_playwright() as p:
         check("live: they are never told the salary", shared_part[:40] not in " ".join(asked) + told and "3000000" not in " ".join(asked) + told and page.input_value("#ctc") == "30,00,000", told)
         ctx.close()
 
+        # ---------- The rest of the year ----------
+        for today, title, first_tab in (("2027-02-10", "Why did your pay drop?", "march"), ("2027-04-20", "Salary planner", "take")):
+            ctx, page = fresh(today=today)
+            page.goto(URL)
+            check(f"{today}: headline is '{title}'", page.inner_text("h1") == title and page.is_visible(f"#panel-{first_tab}"), page.inner_text("h1"))
+            if first_tab == "march":
+                page.check("input[name=planRegime][value=old]", force=True)
+                page.wait_for_timeout(60)
+                check("in February it counts only the months left", "February to March" in page.inner_text("#marchVerdict h3"), page.inner_text("#marchVerdict h3"))
+            else:
+                check("after March it says the rules may have changed", page.is_visible("#yearNotice"))
+            check(f"{today}: no page errors", not page.problems, page.problems[:2])
+            ctx.close()
+        ctx, page = fresh(390, 800)
+        page.goto(URL)
+        check("the bar on a phone shows January's pay", page.inner_text("#mobileLabel") == "January, with no proofs" and number(page.inner_text("#mobileValue")) > 50000, page.inner_text("#mobileBar"))
+        ctx.close()
+
         # ---------- Offline ----------
         ctx, page = fresh(workers="allow")
         page.goto(URL)
@@ -199,7 +237,7 @@ with sync_playwright() as p:
         page.reload()
         ctx.set_offline(True)
         page.reload()
-        check("works with no internet", number(page.inner_text("#heroValue")) == engine)
+        check("works with no internet", "It depends" in page.inner_text("#marchVerdict"))
         ctx.close()
     if PART in ("all", "sizes"):
         # ---------- Every view, every size, both themes ----------

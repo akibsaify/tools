@@ -11,12 +11,12 @@
       if (m) { window.__sharedPlan = m[1]; history.replaceState(null, '', location.pathname); }
     })();
   </script>
-  <title>Salary Planner 2026-27: Take-Home Pay, Tax and Job Offers | ToolsHub</title>
-  <meta name="description" content="See your real take-home pay for 2026-27, stop your January to March salary from dropping, find which tax-saving steps are worth it, and work out what CTC to ask for.">
+  <title>Will Your Pay Drop in January? Salary Planner 2026-27 | ToolsHub</title>
+  <meta name="description" content="Why salaries drop in January, February and March, and by how much yours could. See your take-home for every month until March, and which proofs to hand in.">
   <meta name="author" content="Akib Saify">
   <link rel="canonical" href="https://tools.akibsaify.in/planner/">
-  <meta property="og:title" content="Salary Planner 2026-27: Take-Home Pay, Tax and Job Offers">
-  <meta property="og:description" content="Your real take-home, month by month until March. Which tax steps are worth it. What CTC to ask for. Your numbers stay on your device.">
+  <meta property="og:title" content="Will your pay drop in January?">
+  <meta property="og:description" content="Type your CTC and see your take-home for every month until March. Free, and your numbers stay on your device.">
   <meta property="og:url" content="https://tools.akibsaify.in/planner/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ToolsHub">
@@ -81,9 +81,9 @@
   <main class="planner">
 
     <div class="planner-head">
-      <h1>Salary planner</h1>
-      <p>See your real take-home, pay the least tax, and know what to ask for in your next offer.</p>
-      <p class="planner-meta">Tax year 2026-27 · Your numbers stay on this device</p>
+      <h1 id="pageTitle">Will your pay drop in January?</h1>
+      <p id="pageLead">On the old tax regime, missing the proof deadline can cut it sharply. See by how much, month by month.</p>
+      <p class="planner-meta">Salary planner · Tax year 2026-27 · Your numbers stay on this device</p>
     </div>
 
     <div class="notice" id="sharedNotice" hidden>
@@ -104,6 +104,16 @@
           <div class="money"><input id="ctc" type="text" inputmode="numeric" data-money="ctc" aria-describedby="ctcHint"></div>
           <p class="hint" id="ctcHint"></p>
         </div>
+
+        <fieldset class="field">
+          <legend>Your tax regime at work</legend>
+          <div class="segmented three">
+            <label><input type="radio" name="planRegime" value="new"><span>New</span></label>
+            <label><input type="radio" name="planRegime" value="old"><span>Old</span></label>
+            <label><input type="radio" name="planRegime" value="unsure" checked><span>Not sure</span></label>
+          </div>
+          <p class="hint" id="regimeHint"></p>
+        </fieldset>
 
         <div class="field">
           <label for="variable">Bonus or variable pay in that CTC</label>
@@ -153,7 +163,7 @@
           <label class="check"><input type="checkbox" id="gratuityInCtc" data-check="gratuityInCtc"> Gratuity is counted in my CTC</label>
         </details>
 
-        <details class="more">
+        <details class="more" id="savings">
           <summary>Tax savings you already have</summary>
           <div class="field">
             <label for="other80C">PPF, ELSS, life insurance, school fees, home loan principal</label>
@@ -197,16 +207,85 @@
       <!-- ─────────── Results ─────────── -->
       <div class="results" id="results" tabindex="-1">
         <div class="tabs" role="tablist" aria-label="Planner views">
-          <button type="button" role="tab" id="tab-take" aria-controls="panel-take" aria-selected="true">Take-home</button>
+          <button type="button" role="tab" id="tab-march" aria-controls="panel-march" aria-selected="true">Until March</button>
+          <button type="button" role="tab" id="tab-take" aria-controls="panel-take" aria-selected="false" tabindex="-1">Take-home</button>
           <button type="button" role="tab" id="tab-tax" aria-controls="panel-tax" aria-selected="false" tabindex="-1">Less tax</button>
-          <button type="button" role="tab" id="tab-march" aria-controls="panel-march" aria-selected="false" tabindex="-1">Until March</button>
           <button type="button" role="tab" id="tab-offers" aria-controls="panel-offers" aria-selected="false" tabindex="-1">Offers</button>
         </div>
 
         <p class="panel empty-note">Type your CTC to see your take-home.</p>
 
+        <!-- Until March: the answer first, then the detail -->
+        <section class="panel" role="tabpanel" id="panel-march" aria-labelledby="tab-march">
+          <div class="verdict" id="marchVerdict" aria-live="polite"></div>
+          <div class="when" id="proofWhen">
+            <label for="proofMonth">Your employer counts proofs from</label>
+            <select id="proofMonth">
+              <option value="8">December</option>
+              <option value="9">January</option>
+              <option value="10">February</option>
+              <option value="11">March</option>
+            </select>
+          </div>
+
+          <h3 id="monthTitle"></h3>
+          <div class="chart" id="monthChart"></div>
+          <details class="more">
+            <summary>See this as a table</summary>
+            <div class="table-wrap"><table class="numbers" id="monthTable"><caption class="sr-only">Take-home pay by month</caption><thead><tr><th scope="col">Month</th><th scope="col">Tax</th><th scope="col">PF</th><th scope="col">In hand</th></tr></thead><tbody></tbody></table></div>
+          </details>
+
+          <div id="filing" class="callout"></div>
+
+          <div id="proofBlock">
+            <h3>Proofs to hand in</h3>
+            <p class="sub">Your employer collects these on Form 124, which replaced Form 12BB this year.</p>
+            <ul class="checklist" id="proofList"></ul>
+          </div>
+
+          <h3>Other things that can change your pay</h3>
+          <ul class="reasons">
+            <li id="pfReason"></li>
+            <li><strong>You changed jobs this year.</strong> If payroll does not know about your earlier salary, too little tax is being cut, and you would owe the rest later. <button type="button" class="btn-text" data-open="startMonth">Add my earlier job</button></li>
+            <li><strong>You are due a bonus.</strong> The tax on it is cut in the month you are paid. <button type="button" class="btn-text" data-open="planBonus">Add my bonus</button></li>
+          </ul>
+          <details class="more" id="planMore">
+            <summary>Tax cut so far, bonus due, or a new job this year</summary>
+            <div class="plan-inputs">
+              <div class="field">
+                <label for="lastPayslip">Your last payslip</label>
+                <select id="lastPayslip"></select>
+              </div>
+              <div class="field">
+                <label for="taxSoFar">Tax cut so far this tax year</label>
+                <div class="money"><input id="taxSoFar" type="text" inputmode="numeric" data-plan="taxSoFar" placeholder="Estimated for you"></div>
+              </div>
+              <div class="field">
+                <label for="planBonus">Bonus due by March</label>
+                <div class="money"><input id="planBonus" type="text" inputmode="numeric" data-plan="bonus"></div>
+              </div>
+              <div class="field">
+                <label for="bonusMonth">Paid in</label>
+                <select id="bonusMonth"></select>
+              </div>
+              <div class="field">
+                <label for="startMonth">Joined this employer in</label>
+                <select id="startMonth"></select>
+              </div>
+              <div class="field" data-joined hidden>
+                <label for="earlierIncome">Salary from your earlier employer since April</label>
+                <div class="money"><input id="earlierIncome" type="text" inputmode="numeric" data-plan="earlierIncome"></div>
+              </div>
+              <div class="field" data-joined hidden>
+                <label for="earlierTax">Tax they cut</label>
+                <div class="money"><input id="earlierTax" type="text" inputmode="numeric" data-plan="earlierTax"></div>
+              </div>
+            </div>
+          </details>
+        </section>
+
         <!-- Take-home -->
-        <section class="panel" role="tabpanel" id="panel-take" aria-labelledby="tab-take">
+        <section class="panel" role="tabpanel" id="panel-take" aria-labelledby="tab-take" hidden>
           <div class="hero-figure" aria-live="polite">
             <p class="hero-label">In hand each month</p>
             <p class="hero-value" id="heroValue"></p>
@@ -254,78 +333,6 @@
 
           <h3>Steps worth taking, biggest first</h3>
           <ol class="steps" id="steps"></ol>
-        </section>
-
-        <!-- Until March -->
-        <section class="panel" role="tabpanel" id="panel-march" aria-labelledby="tab-march" hidden>
-          <div class="regime-pick">
-            <fieldset class="field">
-              <legend>Your employer cuts tax under</legend>
-              <div class="segmented" id="planRegime">
-                <label><input type="radio" name="planRegime" value="new"><span>New regime</span></label>
-                <label><input type="radio" name="planRegime" value="old"><span>Old regime</span></label>
-              </div>
-            </fieldset>
-          </div>
-          <details class="more" id="planMore">
-            <summary>Tax cut so far, bonus due, or a new job this year</summary>
-            <div class="plan-inputs">
-              <div class="field">
-                <label for="lastPayslip">Your last payslip</label>
-                <select id="lastPayslip"></select>
-              </div>
-              <div class="field">
-                <label for="taxSoFar">Tax cut so far this tax year</label>
-                <div class="money"><input id="taxSoFar" type="text" inputmode="numeric" data-plan="taxSoFar" placeholder="Estimated for you"></div>
-              </div>
-              <div class="field">
-                <label for="proofMonth">Proofs count from</label>
-                <select id="proofMonth">
-                  <option value="8">December</option>
-                  <option value="9">January</option>
-                  <option value="10">February</option>
-                  <option value="11">March</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="planBonus">Bonus due by March</label>
-                <div class="money"><input id="planBonus" type="text" inputmode="numeric" data-plan="bonus"></div>
-              </div>
-              <div class="field">
-                <label for="bonusMonth">Paid in</label>
-                <select id="bonusMonth"></select>
-              </div>
-              <div class="field">
-                <label for="startMonth">Joined this employer in</label>
-                <select id="startMonth"></select>
-              </div>
-              <div class="field" data-joined hidden>
-                <label for="earlierIncome">Salary from your earlier employer since April</label>
-                <div class="money"><input id="earlierIncome" type="text" inputmode="numeric" data-plan="earlierIncome"></div>
-              </div>
-              <div class="field" data-joined hidden>
-                <label for="earlierTax">Tax they cut</label>
-                <div class="money"><input id="earlierTax" type="text" inputmode="numeric" data-plan="earlierTax"></div>
-              </div>
-            </div>
-          </details>
-
-          <div class="verdict" id="marchVerdict" aria-live="polite"></div>
-
-          <h3 id="monthTitle"></h3>
-          <div class="chart" id="monthChart"></div>
-          <details class="more">
-            <summary>See this as a table</summary>
-            <div class="table-wrap"><table class="numbers" id="monthTable"><caption class="sr-only">Take-home pay by month</caption><thead><tr><th scope="col">Month</th><th scope="col">Tax</th><th scope="col">PF</th><th scope="col">In hand</th></tr></thead><tbody></tbody></table></div>
-          </details>
-
-          <div id="filing" class="callout"></div>
-
-          <div id="proofBlock">
-            <h3>Proofs to hand in</h3>
-            <p class="sub">Your employer collects these on Form 124, which replaced Form 12BB this year.</p>
-            <ul class="checklist" id="proofList"></ul>
-          </div>
         </section>
 
         <!-- Compare offers -->
@@ -413,7 +420,7 @@
   </main>
 
   <div class="mobile-bar" id="mobileBar">
-    <div><span>In hand each month</span><strong id="mobileValue"></strong></div>
+    <div><span id="mobileLabel">In hand each month</span><strong id="mobileValue"></strong></div>
     <a href="#results" class="btn-small">See results</a>
   </div>
 

@@ -9,6 +9,10 @@
   const LONG_MONTHS = ['April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December', 'January', 'February', 'March'];
   const NOW = window.__plannerToday ? new Date(window.__plannerToday) : new Date();
 
+  // The page leads with the question people have at that time of year, then goes back to a plain title.
+  const Y = E.RULES.startYear, on = (y, m) => new Date(y, m, 1);
+  const SEASON = NOW >= on(Y, 10) && NOW < on(Y + 1, 1) ? 'before' : NOW >= on(Y + 1, 1) && NOW < on(Y + 1, 3) ? 'after' : null;
+
   /* ---------- State ---------- */
 
   const EXAMPLE = {
@@ -17,10 +21,10 @@
     offers: [{ name: 'Offer A', ctc: 2300000, variable: 200000, joiningBonus: 100000, rent: 25000, city: 'Bengaluru', pfMode: 'capped' }],
     ask: 150000,
     done: {},
-    tab: 'take',
+    tab: SEASON ? 'march' : 'take',
     example: true
   };
-  const CHOICES = { city: E.RULES.hraCities.concat('Other'), pfMode: ['capped', 'full', 'none'], age: ['below60', 'senior', 'super'], regime: ['new', 'old'], tab: ['take', 'tax', 'march', 'offers'] };
+  const CHOICES = { city: E.RULES.hraCities.concat('Other'), pfMode: ['capped', 'full', 'none'], age: ['below60', 'senior', 'super'], regime: ['new', 'old'], tab: ['march', 'take', 'tax', 'offers'] };
   const MAX_OFFERS = 3;
   const clone = o => JSON.parse(JSON.stringify(o));
 
@@ -154,7 +158,8 @@
     $('bonusMonth').value = state.plan.bonusMonth;
     $('startMonth').value = state.plan.startMonth;
     $('lastPayslip').value = lastPayslip();
-    document.querySelectorAll('input[name="planRegime"]').forEach(el => { el.checked = el.value === employerRegime(); });
+    document.querySelectorAll('input[name="planRegime"]').forEach(el => { el.checked = el.value === (state.plan.regime || 'unsure'); });
+    if (state.plan.regime === 'old') $('savings').open = true;
     document.querySelectorAll('[data-joined]').forEach(el => { el.hidden = state.plan.startMonth === 0; });
     $('askInHand').value = show(state.ask);
     buildOfferCards();
@@ -175,6 +180,7 @@
     const pf = e.pay.employeePf / 12;
     fill($('pfHint'), me.pfMode === 'none' ? '' : inr(pf) + ' a month from you, and the same from your employer.');
     const own = Math.min(150000, e.pay.employeePf);
+    fill($('regimeHint'), state.plan.regime === 'new' ? '' : state.plan.regime === 'old' ? 'Add your rent here, and your savings and insurance below.' : 'If you never chose one at work, you are on the new regime.');
     fill($('hint80C'), own > 0 ? 'A year. Your own PF already uses ' + inr(own) + ' of the ₹1,50,000 limit.' : 'A year. The limit is ₹1,50,000 in all.');
   }
 
@@ -192,7 +198,6 @@
   function renderTake(e) {
     const best = e[e.best], p = e.pay;
     $('heroValue').textContent = inr(e.inHand);
-    $('mobileValue').textContent = inr(e.inHand);
     const note = [];
     if (e.tax < 1) note.push('You pay no income tax under the ' + regimeName(e.best) + '.');
     else if (e.saving < 1) note.push('Both tax regimes cost you the same.');
@@ -292,42 +297,58 @@
   }
 
   function renderMarch(e) {
-    const yes = E.monthPlan(state.me, planOptions(true)), no = E.monthPlan(state.me, planOptions(false));
-    const from = Math.max(state.plan.proofMonth, lastPayslip() + 1), old = employerRegime() === 'old';
+    const known = state.plan.regime, regime = known || 'old'; // until they choose, show what the old one puts at stake
+    const plan = proofs => E.monthPlan(state.me, Object.assign(planOptions(proofs), { regime }));
+    const yes = plan(true), no = plan(false), old = regime === 'old';
+    const from = Math.max(state.plan.proofMonth, lastPayslip() + 1);
     const gap = from <= 11 ? yes.rows[from].inHand - no.rows[from].inHand : 0;
     const drop = old && gap >= 1;
+    const span = from >= 11 ? 'March' : LONG_MONTHS[from] + ' to March', each = from >= 11 ? '' : ' a month';
     const v = $('marchVerdict');
-    v.classList.toggle('warn', drop);
-    const span = from >= 11 ? 'March' : LONG_MONTHS[from] + ' to March';
-    if (drop) {
-      fill(v, h('h3', {}, 'Hand in your proofs, or your ' + span + ' pay drops by ' + inr(gap) + (from >= 11 ? '.' : ' a month.')),
-        h('p', {}, 'With proofs you take home ' + inr(yes.rows[from].inHand) + '. Without them, ' + inr(no.rows[from].inHand) + '.'));
+    v.classList.toggle('warn', known === 'old' && drop);
+    if (from > 11) {
+      fill(v, h('h3', {}, 'This tax year\'s pay is done.'), h('p', {}, 'You can still claim any deduction you did not prove when you file your return.'));
+    } else if (!known && drop) {
+      fill(v, h('h3', {}, 'It depends on your tax regime.'),
+        h('p', {}, strong('Old regime, no proofs handed in: '), inr(gap) + ' less' + (each && ' each month') + ', ' + span + (state.example ? ', in this example.' : '.')),
+        h('p', {}, strong('New regime: '), 'no drop. There is nothing to prove.'));
+    } else if (!known) {
+      fill(v, h('h3', {}, 'Probably not.'), h('p', {}, 'Pay drops when old-regime deductions go unproved, and you have not entered any. Add your rent, savings and insurance to check.'));
+    } else if (drop) {
+      fill(v, h('h3', {}, from === 9 && SEASON === 'before' ? 'Yes, by ' + inr(gap) + ' a month, unless you hand in your proofs.' : 'Unless you hand in your proofs, your ' + span + ' pay drops by ' + inr(gap) + each + '.'),
+        h('p', {}, 'With proofs you take home ' + inr(yes.rows[from].inHand) + '. Without them, ' + inr(no.rows[from].inHand) + '. In all, ' + inr(gap * (12 - from)) + ' is held back until you file your return.'));
     } else if (old) {
-      fill(v, h('h3', {}, from > 11 ? 'This tax year\'s pay is done.' : 'Your pay stays level until March.'),
-        h('p', {}, from > 11 ? 'You can still claim any deduction you did not prove when you file your return.' : 'You have not entered any deductions that need proof. Add your rent, savings and insurance to see what is at stake.'));
+      fill(v, h('h3', {}, 'Not from what you have entered.'), h('p', {}, 'Nothing here needs proof yet. Add your rent, savings and insurance to see what is at stake.'));
     } else {
-      fill(v, h('h3', {}, 'Nothing to hand in. Your pay stays level until March.'),
-        h('p', {}, 'The new regime has no rent or investment proofs, so there is no deadline to miss.'));
+      fill(v, h('h3', {}, SEASON === 'after' ? 'It was not missing proofs. The new regime has none.' : 'No. The new regime has no proofs to hand in.'),
+        h('p', {}, 'Your pay stays level until March, unless something below applies to you.'));
     }
+    $('proofWhen').hidden = !old || from > 11;
+    const before = Math.min(e.pay.basic / 12, 15000) * 0.12, now = e.pay.employeePf / 12, pf = $('pfReason');
+    pf.hidden = !(state.me.pfMode === 'capped' && now - before >= 1);
+    if (!pf.hidden) fill(pf, strong('Your PF went up on 17 September 2026. '), 'If it is held at the PF limit, it went from ' + inr(before) + ' to ' + inr(now) + ' a month. That money is still yours.');
+    $('mobileLabel').textContent = drop ? LONG_MONTHS[from] + ', with no proofs' : 'In hand each month';
+    $('mobileValue').textContent = inr(from <= 11 ? no.rows[from].inHand : e.inHand);
 
-    $('monthTitle').textContent = 'Your take-home month by month' + (drop ? ', if you hand in no proofs' : '');
+    $('monthTitle').textContent = (known || !drop ? 'Your take-home month by month' : 'Old regime, month by month') + (drop ? ', if you hand in no proofs' : '');
     drawMonths($('monthChart'), no.rows, drop ? { value: yes.rows[from].inHand, label: 'With proofs' } : null, from);
     fill($('monthTable').tHead.rows[0], ['Month', 'Tax', 'PF', drop ? 'In hand, no proofs' : 'In hand', drop ? 'With proofs' : null].filter(Boolean).map(t => h('th', { scope: 'col' }, t)));
     fill($('monthTable').tBodies[0], no.rows.map((r, i) => row(LONG_MONTHS[i], r.worked ? [inr(r.tax), inr(r.pf), inr(r.inHand)].concat(drop ? [inr(yes.rows[i].inHand)] : []) : ['', '', 'Not here yet'].concat(drop ? [''] : []))));
 
+    $('filing').hidden = !known; // it would only confuse before they pick a regime
     const bal = yes.balance, two = state.plan.startMonth > 0 && state.plan.earlierIncome > 0, parts = [strong('When you file your return: ')];
     if (bal >= 100) {
       parts.push('you may still owe ' + inr(bal) + '.');
       if (two) parts.push(' Each employer gave you the full tax-free limit. Tell payroll about your earlier salary now and they can spread the tax until March.');
     } else if (bal <= -100) {
       parts.push('you should get about ' + inr(-bal) + ' back.');
-      if (yes.finalRegime !== employerRegime()) parts.push(' The ' + regimeName(yes.finalRegime) + ' is cheaper for you than the one payroll uses, and you can choose it then.');
+      if (yes.finalRegime !== regime) parts.push(' The ' + regimeName(yes.finalRegime) + ' is cheaper for you than the one payroll uses, and you can choose it then.');
     } else parts.push(old ? 'with your proofs in, payroll will have cut the right amount.' : 'payroll will have cut the right amount.');
     if (drop) parts.push(' If you miss the proof deadline, about ' + inr(Math.max(0, bal - no.balance)) + ' more comes back as a refund, months later.');
     fill($('filing'), parts);
 
     const me = state.me, list = [];
-    if (old) {
+    if (known === 'old') {
       if (me.rent > 0 && e.old.deductions.hra > 0) list.push(['rent', 'Rent receipts and your rent agreement for ' + inr(me.rent) + ' a month. The form also asks for your landlord\'s details and whether you are related.']);
       if (me.other80C > 0) list.push(['80c', 'Receipts for ' + inr(me.other80C) + ' of PPF, ELSS, life insurance, school fees or home loan principal. Your own PF counts by itself.']);
       if (me.ownNps > 0) list.push(['nps', 'NPS statement showing ' + inr(me.ownNps) + ' paid in.']);
@@ -544,7 +565,7 @@
       $('heroValue').textContent = '₹0'; $('mobileValue').textContent = '₹0';
     }
     (all ? CHOICES.tab : [state.tab]).forEach(t => VIEWS[t](e));
-    if (state.tab !== 'take') $('mobileValue').textContent = inr(e.inHand);
+    if (state.tab !== 'march') { $('mobileLabel').textContent = 'In hand each month'; $('mobileValue').textContent = inr(e.inHand); }
   }
   let queued = false;
   function changed() {
@@ -590,7 +611,7 @@
     if (d.field) { state.me[d.field] = el.value; mine(); }
     else if (d.check) { state.me[d.check] = el.checked; mine(); }
     else if (d.percent) el.value = String(state.me[d.percent]);
-    else if (el.name === 'planRegime') state.plan.regime = el.value;
+    else if (el.name === 'planRegime') { state.plan.regime = el.value === 'unsure' ? null : el.value; if (el.value === 'old') $('savings').open = true; }
     else if (el.id === 'proofMonth' || el.id === 'bonusMonth' || el.id === 'lastPayslip') state.plan[el.id] = Number(el.value);
     else if (el.id === 'startMonth') { state.plan.startMonth = Number(el.value); document.querySelectorAll('[data-joined]').forEach(x => { x.hidden = state.plan.startMonth === 0; }); $('lastPayslip').value = lastPayslip(); }
     else return;
@@ -598,6 +619,9 @@
   });
 
   $('meForm').addEventListener('submit', ev => ev.preventDefault());
+
+  // "Add my bonus" and "Add my earlier job" open the box that holds those fields
+  $('panel-march').addEventListener('click', ev => { const id = ev.target.dataset.open; if (id) { $('planMore').open = true; $(id).focus(); } });
 
   document.querySelector('.tabs').addEventListener('click', ev => { const b = ev.target.closest('[role="tab"]'); if (b) openTab(b.id.slice(4)); });
   document.querySelector('.tabs').addEventListener('keydown', ev => {
@@ -632,7 +656,7 @@
     catch (e) { say('Could not copy. Select the address bar and copy it from there.'); }
   });
   $('shareWhatsApp').addEventListener('click', () => {
-    const text = 'Check your real take-home for 2026-27, and see if your pay will drop from January: ' + HOME;
+    const text = (SEASON === 'before' ? 'Will your pay drop in January? Check in a minute: ' : SEASON === 'after' ? 'Did your pay drop this month? See why: ' : 'See your real take-home and the tax steps worth taking: ') + HOME;
     window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
     say('WhatsApp gets a link to this page only, not your numbers.');
   });
@@ -659,6 +683,14 @@
   const y0 = E.RULES.startYear;
   $('yearNotice').hidden = NOW >= new Date(y0, 3, 1) && NOW < new Date(y0 + 1, 3, 1);
   $('footerYear').textContent = NOW.getFullYear();
+  if (SEASON === 'after') {
+    $('pageTitle').textContent = 'Why did your pay drop?';
+    $('pageLead').textContent = 'On the old tax regime, unproved rent and investments can cut your pay from January to March. See if that is what happened, and what you get back.';
+  } else if (!SEASON) {
+    $('pageTitle').textContent = 'Salary planner';
+    $('pageLead').textContent = 'See your real take-home, pay the least tax, and know what to ask for in your next offer.';
+    document.title = 'Salary Planner: Take-Home Pay, Tax and Job Offers | ToolsHub';
+  }
   syncForm();
   openTab(state.tab);
 
