@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // A shared link carries someone's salary after the #. Take it out of the address
+    // before anything else on the page (analytics, ads) can see it.
+    (function () {
+      var m = /[#&]p=([A-Za-z0-9_-]+)/.exec(location.hash);
+      if (m) { window.__sharedPlan = m[1]; history.replaceState(null, '', location.pathname); }
+    })();
+  </script>
+  <title>Salary Planner 2026-27: Take-Home Pay, Tax and Job Offers | ToolsHub</title>
+  <meta name="description" content="See your real take-home pay for 2026-27, stop your January to March salary from dropping, find which tax-saving steps are worth it, and work out what CTC to ask for.">
+  <meta name="author" content="Akib Saify">
+  <link rel="canonical" href="https://tools.akibsaify.in/planner/">
+  <meta property="og:title" content="Salary Planner 2026-27: Take-Home Pay, Tax and Job Offers">
+  <meta property="og:description" content="Your real take-home, month by month until March. Which tax steps are worth it. What CTC to ask for. Your numbers stay on your device.">
+  <meta property="og:url" content="https://tools.akibsaify.in/planner/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolsHub">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://tools.akibsaify.in/planner/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="google-adsense-account" content="ca-pub-6478161332276600">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1222" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="/planner/manifest.webmanifest">
+  <link rel="icon" href="/planner/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/planner/icon-192.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/planner.css">
+
+  <!-- Analytics and ads run on the live site only. Analytics gets the page address, never what was typed. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZSH9HJTRGT', { page_location: location.origin + location.pathname });
+    if (location.hostname === 'tools.akibsaify.in') {
+      ['https://www.googletagmanager.com/gtag/js?id=G-ZSH9HJTRGT', 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6478161332276600'].forEach(function (src) {
+        var s = document.createElement('script'); s.async = true; s.src = src; s.crossOrigin = 'anonymous'; document.head.appendChild(s);
+      });
+    }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Salary Planner 2026-27",
+    "url": "https://tools.akibsaify.in/planner/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "description": "Take-home pay, tax regime comparison, month-by-month salary to March, tax-saving steps ranked by rupees saved, and job offer comparison for salaried employees in India."
+  }
+  </script>
+</head>
+<body class="planner-page">
+
+  <a class="skip-link" href="#results">Skip to results</a>
+
+  <header class="site-header">
+    <a href="/" class="logo">Tools<span>Hub</span></a>
+    <nav aria-label="Main">
+      <a href="/planner/" aria-current="page">Planner</a>
+      <a href="/tools/">Tools</a>
+      <a href="/guides/">Guides</a>
+      <a href="/pages/about.html">About</a>
+    </nav>
+  </header>
+
+  <main class="planner">
+
+    <div class="planner-head">
+      <h1>Salary planner</h1>
+      <p>See your real take-home, pay the least tax, and know what to ask for in your next offer.</p>
+      <p class="planner-meta">Tax year 2026-27 · Your numbers stay on this device</p>
+    </div>
+
+    <div class="notice" id="sharedNotice" hidden>
+      <span>These numbers came from a shared link.</span>
+      <button type="button" class="btn-text" id="sharedKeep">Keep them</button>
+      <button type="button" class="btn-text" id="sharedDrop">Use my own</button>
+    </div>
+    <div class="notice" id="yearNotice" hidden>These rules cover April 2026 to March 2027. A later Budget may have changed them.</div>
+
+    <div class="planner-grid">
+
+      <!-- ─────────── Your details ─────────── -->
+      <form class="panel details-form" id="meForm" autocomplete="off" novalidate>
+        <h2>Your salary</h2>
+
+        <div class="field">
+          <label for="ctc">CTC a year</label>
+          <div class="money"><input id="ctc" type="text" inputmode="numeric" data-money="ctc" aria-describedby="ctcHint"></div>
+          <p class="hint" id="ctcHint"></p>
+        </div>
+
+        <div class="field">
+          <label for="variable">Bonus or variable pay in that CTC</label>
+          <div class="money"><input id="variable" type="text" inputmode="numeric" data-money="variable"></div>
+        </div>
+
+        <div class="field-pair">
+          <div class="field">
+            <label for="rent">Rent a month</label>
+            <div class="money"><input id="rent" type="text" inputmode="numeric" data-money="rent"></div>
+          </div>
+          <div class="field">
+            <label for="city">City</label>
+            <select id="city" data-field="city"></select>
+          </div>
+        </div>
+
+        <details class="more">
+          <summary>How your pay is set up</summary>
+          <div class="field">
+            <label for="basicPct">Basic pay, as % of fixed CTC</label>
+            <div class="suffix"><input id="basicPct" type="text" inputmode="numeric" data-percent="basicPct" aria-describedby="basicHint"><span>%</span></div>
+            <p class="hint" id="basicHint"></p>
+          </div>
+          <div class="field">
+            <label for="pfMode">Provident fund (PF)</label>
+            <select id="pfMode" data-field="pfMode" aria-describedby="pfHint">
+              <option value="capped">12% up to the PF limit</option>
+              <option value="full">12% of full basic pay</option>
+              <option value="none">No PF</option>
+            </select>
+            <p class="hint" id="pfHint"></p>
+          </div>
+          <div class="field">
+            <label for="employerNpsPct">Employer NPS, as % of basic</label>
+            <div class="suffix"><input id="employerNpsPct" type="text" inputmode="numeric" data-percent="employerNpsPct"><span>%</span></div>
+          </div>
+          <div class="field">
+            <label for="hraMonthly">HRA a month, if you know it</label>
+            <div class="money"><input id="hraMonthly" type="text" inputmode="numeric" data-money="hraMonthly" placeholder="Worked out for you"></div>
+          </div>
+          <div class="field">
+            <label for="profTax">Professional tax a year</label>
+            <div class="money"><input id="profTax" type="text" inputmode="numeric" data-money="profTax" aria-describedby="profHint"></div>
+            <p class="hint" id="profHint">Zero in Delhi, Haryana, UP and Rajasthan. At most ₹2,500 elsewhere.</p>
+          </div>
+          <label class="check"><input type="checkbox" id="gratuityInCtc" data-check="gratuityInCtc"> Gratuity is counted in my CTC</label>
+        </details>
+
+        <details class="more">
+          <summary>Tax savings you already have</summary>
+          <div class="field">
+            <label for="other80C">PPF, ELSS, life insurance, school fees, home loan principal</label>
+            <div class="money"><input id="other80C" type="text" inputmode="numeric" data-money="other80C" aria-describedby="hint80C"></div>
+            <p class="hint" id="hint80C"></p>
+          </div>
+          <div class="field">
+            <label for="ownNps">NPS you pay in yourself</label>
+            <div class="money"><input id="ownNps" type="text" inputmode="numeric" data-money="ownNps"></div>
+          </div>
+          <div class="field">
+            <label for="healthSelf">Health insurance for you and your family</label>
+            <div class="money"><input id="healthSelf" type="text" inputmode="numeric" data-money="healthSelf"></div>
+          </div>
+          <div class="field">
+            <label for="healthParents">Health insurance for your parents</label>
+            <div class="money"><input id="healthParents" type="text" inputmode="numeric" data-money="healthParents"></div>
+            <label class="check"><input type="checkbox" id="parentsSenior" data-check="parentsSenior"> A parent is 60 or older</label>
+          </div>
+          <div class="field">
+            <label for="homeLoanInterest">Home loan interest, for a home you live in</label>
+            <div class="money"><input id="homeLoanInterest" type="text" inputmode="numeric" data-money="homeLoanInterest"></div>
+          </div>
+          <div class="field">
+            <label for="otherDeductions">Other deductions</label>
+            <div class="money"><input id="otherDeductions" type="text" inputmode="numeric" data-money="otherDeductions"></div>
+          </div>
+          <div class="field">
+            <label for="age">Your age</label>
+            <select id="age" data-field="age">
+              <option value="below60">Under 60</option>
+              <option value="senior">60 to 79</option>
+              <option value="super">80 or older</option>
+            </select>
+          </div>
+        </details>
+
+        <button type="button" class="btn-text" id="clearAll">Clear my numbers</button>
+      </form>
+
+      <!-- ─────────── Results ─────────── -->
+      <div class="results" id="results" tabindex="-1">
+        <div class="tabs" role="tablist" aria-label="Planner views">
+          <button type="button" role="tab" id="tab-take" aria-controls="panel-take" aria-selected="true">Take-home</button>
+          <button type="button" role="tab" id="tab-tax" aria-controls="panel-tax" aria-selected="false" tabindex="-1">Less tax</button>
+          <button type="button" role="tab" id="tab-march" aria-controls="panel-march" aria-selected="false" tabindex="-1">Until March</button>
+          <button type="button" role="tab" id="tab-offers" aria-controls="panel-offers" aria-selected="false" tabindex="-1">Offers</button>
+        </div>
+
+        <p class="panel empty-note">Type your CTC to see your take-home.</p>
+
+        <!-- Take-home -->
+        <section class="panel" role="tabpanel" id="panel-take" aria-labelledby="tab-take">
+          <div class="hero-figure" aria-live="polite">
+            <p class="hero-label">In hand each month</p>
+            <p class="hero-value" id="heroValue"></p>
+            <p class="hero-note" id="heroNote"></p>
+          </div>
+
+          <h3 id="splitTitle"></h3>
+          <div class="split" id="split"></div>
+          <ul class="legend" id="splitLegend"></ul>
+
+          <div id="pfCallout" class="callout" hidden></div>
+
+          <h3>New regime or old?</h3>
+          <div class="table-wrap">
+            <table class="numbers" id="regimeTable">
+              <caption class="sr-only">New and old tax regime compared</caption>
+              <thead><tr><th scope="col"></th><th scope="col">New</th><th scope="col">Old</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <details class="more">
+            <summary>See every line</summary>
+            <div class="table-wrap">
+              <table class="numbers" id="linesTable">
+                <caption class="sr-only">Pay breakdown by month and year</caption>
+                <thead><tr><th scope="col"></th><th scope="col">Month</th><th scope="col">Year</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        <!-- Pay less tax -->
+        <section class="panel" role="tabpanel" id="panel-tax" aria-labelledby="tab-tax" hidden>
+          <div class="verdict" id="taxVerdict" aria-live="polite"></div>
+
+          <h3>When does the old regime win?</h3>
+          <p class="sub">Your yearly tax as your old-regime deductions grow.</p>
+          <div class="chart" id="breakEvenChart"></div>
+          <details class="more">
+            <summary>See this as a table</summary>
+            <div class="table-wrap"><table class="numbers" id="breakEvenTable"><caption class="sr-only">Tax at different levels of deductions</caption><thead><tr><th scope="col">Deductions</th><th scope="col">Old regime</th><th scope="col">New regime</th></tr></thead><tbody></tbody></table></div>
+          </details>
+
+          <h3>Steps worth taking, biggest first</h3>
+          <ol class="steps" id="steps"></ol>
+        </section>
+
+        <!-- Until March -->
+        <section class="panel" role="tabpanel" id="panel-march" aria-labelledby="tab-march" hidden>
+          <div class="regime-pick">
+            <fieldset class="field">
+              <legend>Your employer cuts tax under</legend>
+              <div class="segmented" id="planRegime">
+                <label><input type="radio" name="planRegime" value="new"><span>New regime</span></label>
+                <label><input type="radio" name="planRegime" value="old"><span>Old regime</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <details class="more" id="planMore">
+            <summary>Tax cut so far, bonus due, or a new job this year</summary>
+            <div class="plan-inputs">
+              <div class="field">
+                <label for="lastPayslip">Your last payslip</label>
+                <select id="lastPayslip"></select>
+              </div>
+              <div class="field">
+                <label for="taxSoFar">Tax cut so far this tax year</label>
+                <div class="money"><input id="taxSoFar" type="text" inputmode="numeric" data-plan="taxSoFar" placeholder="Estimated for you"></div>
+              </div>
+              <div class="field">
+                <label for="proofMonth">Proofs count from</label>
+                <select id="proofMonth">
+                  <option value="8">December</option>
+                  <option value="9">January</option>
+                  <option value="10">February</option>
+                  <option value="11">March</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="planBonus">Bonus due by March</label>
+                <div class="money"><input id="planBonus" type="text" inputmode="numeric" data-plan="bonus"></div>
+              </div>
+              <div class="field">
+                <label for="bonusMonth">Paid in</label>
+                <select id="bonusMonth"></select>
+              </div>
+              <div class="field">
+                <label for="startMonth">Joined this employer in</label>
+                <select id="startMonth"></select>
+              </div>
+              <div class="field" data-joined hidden>
+                <label for="earlierIncome">Salary from your earlier employer since April</label>
+                <div class="money"><input id="earlierIncome" type="text" inputmode="numeric" data-plan="earlierIncome"></div>
+              </div>
+              <div class="field" data-joined hidden>
+                <label for="earlierTax">Tax they cut</label>
+                <div class="money"><input id="earlierTax" type="text" inputmode="numeric" data-plan="earlierTax"></div>
+              </div>
+            </div>
+          </details>
+
+          <div class="verdict" id="marchVerdict" aria-live="polite"></div>
+
+          <h3 id="monthTitle"></h3>
+          <div class="chart" id="monthChart"></div>
+          <details class="more">
+            <summary>See this as a table</summary>
+            <div class="table-wrap"><table class="numbers" id="monthTable"><caption class="sr-only">Take-home pay by month</caption><thead><tr><th scope="col">Month</th><th scope="col">Tax</th><th scope="col">PF</th><th scope="col">In hand</th></tr></thead><tbody></tbody></table></div>
+          </details>
+
+          <div id="filing" class="callout"></div>
+
+          <div id="proofBlock">
+            <h3>Proofs to hand in</h3>
+            <p class="sub">Your employer collects these on Form 124, which replaced Form 12BB this year.</p>
+            <ul class="checklist" id="proofList"></ul>
+          </div>
+        </section>
+
+        <!-- Compare offers -->
+        <section class="panel" role="tabpanel" id="panel-offers" aria-labelledby="tab-offers" hidden>
+          <div class="verdict" id="offerVerdict" aria-live="polite"></div>
+          <div class="table-wrap">
+            <table class="numbers offers" id="offerTable">
+              <caption class="sr-only">Your job and offers compared</caption>
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <h3>Offer details</h3>
+          <div class="offer-cards" id="offerCards"></div>
+          <button type="button" class="btn-secondary" id="addOffer">Add another offer</button>
+
+          <h3>What should I ask for?</h3>
+          <div class="ask">
+            <div class="field">
+              <label for="askInHand">I want this much in hand each month</label>
+              <div class="money"><input id="askInHand" type="text" inputmode="numeric" data-ask></div>
+            </div>
+            <p class="ask-answer" id="askAnswer" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <div class="share-row">
+          <button type="button" class="btn-secondary" id="shareWhatsApp">Share on WhatsApp</button>
+          <button type="button" class="btn-secondary" id="copyLink">Copy link</button>
+          <button type="button" class="btn-secondary" id="printPlan">Print or save PDF</button>
+          <p class="hint" id="shareStatus" role="status">A link includes the numbers you typed.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-slot"></div>
+
+    <!-- ─────────── What changed ─────────── -->
+    <section class="planner-copy">
+      <h2>What changed for salaried people this year</h2>
+      <p>2026-27 is the first tax year under the Income-tax Act, 2025. Rates stayed the same, but limits, forms and section numbers moved.</p>
+      <div class="table-wrap">
+        <table class="numbers changes">
+          <caption class="sr-only">Changes in 2026-27</caption>
+          <thead><tr><th scope="col">What</th><th scope="col">Before</th><th scope="col">Now</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Monthly pay that PF must cover<br><span>From 17 September 2026</span></th><td>₹15,000</td><td>₹25,000</td></tr>
+            <tr><th scope="row">Cities with the 50% HRA limit<br><span>Bengaluru, Hyderabad, Pune and Ahmedabad joined</span></th><td>4</td><td>8</td></tr>
+            <tr><th scope="row">Children's education allowance<br><span>Per child a month, old regime</span></th><td>₹100</td><td>₹3,000</td></tr>
+            <tr><th scope="row">Hostel allowance<br><span>Per child a month, old regime</span></th><td>₹300</td><td>₹9,000</td></tr>
+            <tr><th scope="row">Investment proof form</th><td>Form 12BB</td><td>Form 124</td></tr>
+            <tr><th scope="row">Yearly salary tax certificate</th><td>Form 16</td><td>Form 130</td></tr>
+            <tr><th scope="row">PF, PPF, ELSS, life insurance</th><td>Section 80C</td><td>Section 123</td></tr>
+            <tr><th scope="row">NPS</th><td>Section 80CCD</td><td>Section 124</td></tr>
+            <tr><th scope="row">Health insurance</th><td>Section 80D</td><td>Section 126</td></tr>
+            <tr><th scope="row">Tax rebate</th><td>Section 87A</td><td>Section 156</td></tr>
+            <tr><th scope="row">New tax regime</th><td>Section 115BAC</td><td>Section 202</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Your certificate for 2025-26 still comes as Form 16. Form 130 starts with 2026-27.</p>
+
+      <h2>Common questions</h2>
+      <details class="more"><summary>Why does my salary drop in January, February or March?</summary>
+        <p>If you chose the old regime, payroll assumes the deductions you declared in April. Around January it only counts what you have proved. Anything unproved is taxed, and the whole year's shortfall is taken from the few months left. The Until March view shows the amount.</p></details>
+      <details class="more"><summary>If I miss the deadline, is the money gone?</summary>
+        <p>No. You can still claim the deductions when you file your return, and the extra tax comes back as a refund. You just wait months for it.</p></details>
+      <details class="more"><summary>My PF went up in September. Why?</summary>
+        <p>The monthly pay that PF must cover rose from ₹15,000 to ₹25,000 on 17 September 2026. If your PF was held at the limit, your share went from ₹1,800 to as much as ₹3,000 a month. The extra is still yours, in your PF account.</p></details>
+      <details class="more"><summary>Can I switch regime now?</summary>
+        <p>Most employers fix the choice for the year. If you have no business income, you can still pick the other regime when you file your return.</p></details>
+      <details class="more"><summary>What does this planner leave out?</summary>
+        <p>Income other than salary, capital gains, employee shares, a home you rent out, and perks such as a company car. It is a planning tool, not tax advice.</p></details>
+
+      <h2>Where the rules come from</h2>
+      <ul class="sources">
+        <li><a href="https://kpmg.com/xx/en/our-insights/gms-flash-alert/2026/flash-alert-2026-253.html" rel="noopener">KPMG on the PF limit</a>, 2 October 2026</li>
+        <li><a href="https://www.sgcms.com/regulatory-updates/faqs-by-epfo-wage-ceiling-raised-to-25000/" rel="noopener">EPFO questions and answers on the PF limit</a>, 24 September 2026</li>
+        <li><a href="https://kpmg.com/xx/en/our-insights/gms-flash-alert/2026/flash-alert-2026-081.html" rel="noopener">KPMG on the Income-tax Rules, 2026</a>, 30 March 2026</li>
+        <li><a href="https://taxguru.in/income-tax/section-202-section-115bac-tax-regime-income-tax-act-2025.html" rel="noopener">TaxGuru on the new regime under the 2025 Act</a></li>
+      </ul>
+      <p class="hint">Rules checked on 25 December 2026.</p>
+    </section>
+  </main>
+
+  <div class="mobile-bar" id="mobileBar">
+    <div><span>In hand each month</span><strong id="mobileValue"></strong></div>
+    <a href="#results" class="btn-small">See results</a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/tools/">All Tools</a>
+      <a href="/guides/">Guides</a>
+      <a href="/pages/about.html">About</a>
+      <a href="/pages/privacy-policy.html">Privacy Policy</a>
+      <a href="/pages/disclaimer.html">Disclaimer</a>
+    </div>
+    <p>&copy; <span id="footerYear">2026</span> ToolsHub</p>
+  </footer>
+
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/ads.js"></script>
+  <script src="/assets/js/salary-engine.js"></script>
+  <script src="/assets/js/planner.js"></script>
+</body>
+</html>
