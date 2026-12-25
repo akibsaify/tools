@@ -32,7 +32,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZ9hjQ.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZSH9HJTRGT"></script>
@@ -85,7 +84,7 @@
         "name": "How is HRA exemption calculated?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "HRA exemption is the minimum of three amounts: (a) Actual HRA received from the employer, (b) Rent paid minus 10% of basic salary, and (c) 50% of basic salary if you live in a metro city (Delhi, Mumbai, Chennai or Kolkata) or 40% of basic salary for non-metro cities. The lowest of these three values is the exempt HRA, and the rest is taxable."
+          "text": "HRA exemption is the minimum of three amounts: (a) Actual HRA received from the employer, (b) Rent paid minus 10% of basic salary, and (c) 50% of basic salary if you live in Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad, or 40% of basic salary anywhere else. The lowest of these three values is the exempt HRA, and the rest is taxable."
         }
       },
       {
@@ -93,7 +92,7 @@
         "name": "Which cities are considered metro for HRA calculation?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "For HRA exemption purposes, only four cities are classified as metro: Delhi, Mumbai, Chennai and Kolkata. All other cities, including Bangalore, Hyderabad, Pune and Ahmedabad, are considered non-metro. Metro residents get a higher exemption of 50% of basic salary compared to 40% for non-metro residents."
+          "text": "From 1 April 2026, eight cities get the higher limit of 50% of basic salary: Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. Everywhere else the limit is 40%. Until 31 March 2026 only Delhi, Mumbai, Kolkata and Chennai got 50%."
         }
       },
       {
@@ -163,6 +162,7 @@
   <header class="site-header">
     <a href="/" class="logo"><span>Tools</span>Hub</a>
     <nav>
+      <a href="/planner/">Planner</a>
       <a href="/tools/">Tools</a>
       <a href="/guides/">Guides</a>
       <a href="/pages/about.html">About</a>
@@ -182,7 +182,7 @@
 
     <!-- Instant Answer (AEO) -->
     <div class="instant-answer" style="background:linear-gradient(135deg,#f0f7ff,#e8f4f8);border-left:4px solid var(--primary,#2563eb);padding:1rem 1.25rem;border-radius:0 8px 8px 0;margin-bottom:1.5rem;font-size:0.95rem;line-height:1.6;">
-      <strong>Quick Answer:</strong> For a ₹40,000/month salary with ₹15,000 HRA and ₹12,000 rent in a non-metro city, the HRA exemption is approximately <strong>₹8,000/month</strong>. Calculate your HRA tax benefit below.
+      <strong>Quick Answer:</strong> For a ₹40,000/month salary with ₹15,000 HRA and ₹12,000 rent in a city with the 40% limit, the HRA exemption is approximately <strong>₹8,000/month</strong>. Calculate your HRA tax benefit below.
     </div>
 
     <!-- Tool Box -->
@@ -219,10 +219,10 @@
       <div class="form-group">
         <label>City Type</label>
         <div class="city-toggle" role="group" aria-label="City type selection">
-          <button type="button" id="metroBtn" class="active" aria-pressed="true">Metro (Delhi, Mumbai, Chennai, Kolkata)</button>
-          <button type="button" id="nonMetroBtn" aria-pressed="false">Non-Metro</button>
+          <button type="button" id="metroBtn" class="active" aria-pressed="true">One of 8 big cities</button>
+          <button type="button" id="nonMetroBtn" aria-pressed="false">Any other city</button>
         </div>
-        <p class="input-note">Metro cities get 50% of basic; non-metro cities get 40%</p>
+        <p class="input-note">50% of basic in Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. 40% elsewhere.</p>
       </div>
 
       <button id="calculateBtn" class="btn-primary" style="width:100%; min-height:48px; font-size:1rem; font-weight:600; margin-top:8px;">Calculate HRA Exemption</button>
@@ -276,16 +276,9 @@
 
     </div><!-- /.tool-box -->
 
-    <!-- AdSense Ad -->
-    <div style="margin:1.5rem 0;text-align:center;">
-      <ins class="adsbygoogle"
-           style="display:block;min-height:100px"
-           data-ad-client="ca-pub-6478161332276600"
-           data-ad-slot="auto"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
+    <a class="planner-cta" href="/planner/"><strong>Will a missed rent proof cut your January pay?</strong><span>The salary planner shows by how much, and lists the proofs to hand in.</span></a>
+
+    <div class="ad-slot"></div>
 
     <!-- Share Buttons -->
     <div class="share-buttons" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin:1.5rem 0;padding:1rem;background:#f8f9fa;border-radius:8px;align-items:center;">
@@ -316,22 +309,26 @@
       <ul>
         <li><strong>Rule (a) - Actual HRA Received:</strong> The actual HRA component that your employer pays you as part of your monthly salary. This sets the upper limit of your exemption since you cannot claim more than what you receive.</li>
         <li><strong>Rule (b) - Rent Paid Minus 10% of Basic Salary:</strong> The excess of actual rent paid over 10% of your basic salary. If your rent is lower than 10% of basic salary, this value becomes zero and no HRA exemption is available.</li>
-        <li><strong>Rule (c) - 50% or 40% of Basic Salary:</strong> If you reside in a metro city (Delhi, Mumbai, Chennai or Kolkata), you get 50% of your basic salary. For non-metro cities, this limit is 40% of basic salary.</li>
+        <li><strong>Rule (c) - 50% or 40% of Basic Salary:</strong> If you live in Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad, you get 50% of your basic salary. Anywhere else, the limit is 40%.</li>
       </ul>
       <p>The lowest of these three values is the amount that is exempt from tax. The remaining HRA (total HRA received minus exempt amount) is added to your taxable income. Note that HRA exemption is available only under the old tax regime. If you opt for the new tax regime, the entire HRA becomes taxable.</p>
     </section>
 
     <!-- Metro vs Non-Metro -->
     <section class="content-section">
-      <h2>Metro vs Non-Metro Cities for HRA</h2>
-      <p>The distinction between metro and non-metro cities matters because it directly affects how much HRA exemption you can claim. Under the Income Tax Act, only four cities qualify as metropolitan (metro) cities for HRA purposes:</p>
+      <h2>Which cities get the 50% HRA limit?</h2>
+      <p>Your city affects how much HRA you can claim. The Income-tax Rules, 2026 doubled the list from four cities to eight from 1 April 2026:</p>
       <ul>
         <li><strong>Delhi</strong> (including New Delhi and NCT of Delhi)</li>
         <li><strong>Mumbai</strong> (including Greater Mumbai)</li>
         <li><strong>Chennai</strong></li>
         <li><strong>Kolkata</strong></li>
+        <li><strong>Bengaluru</strong>, new this year</li>
+        <li><strong>Hyderabad</strong>, new this year</li>
+        <li><strong>Pune</strong>, new this year</li>
+        <li><strong>Ahmedabad</strong>, new this year</li>
       </ul>
-      <p>If you live in any of these four cities, rule (c) allows you 50% of basic salary as the exemption limit. For all other cities - including major ones like Bangalore, Hyderabad, Pune, Ahmedabad, Jaipur and Noida - the limit under rule (c) is only 40% of basic salary. This 10% difference can significantly impact your tax savings, especially at higher salary levels.</p>
+      <p>In these eight cities, rule (c) allows 50% of basic salary. Everywhere else, including Jaipur, Noida and Gurugram, it is 40%. For rent paid up to 31 March 2026, only the first four cities get 50%.</p>
     </section>
 
     <!-- Documents Needed -->
@@ -368,10 +365,10 @@
       <p>HRA (House Rent Allowance) is a salary component paid by employers to help employees cover rental expenses. Only salaried individuals who receive HRA as part of their CTC and actually pay rent for residential accommodation can claim HRA exemption under Section 10(13A). Self-employed individuals are not eligible for HRA exemption but may claim Section 80GG instead.</p>
 
       <h3>How is HRA exemption calculated?</h3>
-      <p>HRA exemption equals the minimum of: (a) actual HRA received, (b) rent paid minus 10% of basic salary, and (c) 50% of basic salary for metro cities or 40% for non-metro cities. Whichever of these three amounts is the lowest becomes your tax-exempt HRA. The rest is added to your taxable income.</p>
+      <p>HRA exemption equals the minimum of: (a) actual HRA received, (b) rent paid minus 10% of basic salary, and (c) 50% of basic salary in the eight big cities or 40% elsewhere. Whichever of these three amounts is the lowest becomes your tax-exempt HRA. The rest is added to your taxable income.</p>
 
       <h3>Which cities are considered metro for HRA calculation?</h3>
-      <p>Only Delhi, Mumbai, Chennai and Kolkata are classified as metro cities for HRA exemption purposes. Residents of these cities get a higher exemption limit of 50% of basic salary under rule (c). All other Indian cities, including Bangalore, Hyderabad and Pune, are treated as non-metro with a 40% limit.</p>
+      <p>From 1 April 2026, eight cities get the 50% limit: Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. All other cities have a 40% limit. Before that date, only the first four had 50%.</p>
 
       <h3>Can I claim HRA if I live in my own house?</h3>
       <p>No. HRA exemption under Section 10(13A) is only available when you actually pay rent for the accommodation you live in. If you own the house you live in and do not pay rent, the entire HRA received from your employer is fully taxable as part of your salary income.</p>
@@ -383,16 +380,7 @@
       <p>Yes, you can claim both benefits simultaneously under the old tax regime. For instance, if you own a home in one city (and claim home loan interest under Section 24(b) and principal under Section 80C) but live in a rented house in another city for work, you can claim HRA exemption for the rent paid as well. Both claims are independent and can be availed together.</p>
     </section>
 
-    <!-- AdSense Ad -->
-    <div style="margin:1.5rem 0;text-align:center;">
-      <ins class="adsbygoogle"
-           style="display:block;min-height:100px"
-           data-ad-client="ca-pub-6478161332276600"
-           data-ad-slot="auto"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
+    <div class="ad-slot"></div>
 
     <!-- Related Tools -->
     <section class="content-section">
@@ -400,7 +388,7 @@
       <div class="related-tools">
         <a href="/tools/income-tax-calculator.html" class="related-tool-card">
           <div class="rtc-title">Income Tax Calculator</div>
-          <div class="rtc-desc">Compare old and new tax regimes for FY 2025-26 and find which saves you more.</div>
+          <div class="rtc-desc">Compare old and new tax regimes for FY 2026-27 and find which saves you more.</div>
         </a>
         <a href="/tools/emi-calculator.html" class="related-tool-card">
           <div class="rtc-title">EMI Calculator</div>
@@ -512,8 +500,8 @@
 
         // Update rule C label
         document.getElementById('ruleCLabel').textContent = isMetro
-          ? '(c) 50% of Basic Salary (Metro)'
-          : '(c) 40% of Basic Salary (Non-Metro)';
+          ? '(c) 50% of basic salary (8 big cities)'
+          : '(c) 40% of basic salary (other cities)';
 
         // Highlight the winning (minimum) rule
         var cards = ['ruleACard', 'ruleBCard', 'ruleCCard'];
@@ -556,5 +544,6 @@
       compute();
     })();
   </script>
+<script src="/assets/js/ads.js"></script>
 </body>
 </html>

@@ -1302,3 +1302,37 @@ ins.adsbygoogle { min-height: 100px; }
     overflow-x: auto;
   }
 }
+
+/* ── Ads: the box takes no space until ads.js has an ad unit to show ── */
+.ad-slot { margin: 1.5rem 0; text-align: center; }
+.ad-slot:empty { display: none; }
+
+/* ── Links into the salary planner ── */
+.planner-cta {
+  display: block; margin: 20px 0; padding: 16px 18px;
+  background: var(--brand-light); color: var(--text);
+  border-radius: var(--radius); border: 1px solid transparent;
+}
+.planner-cta:hover { border-color: var(--brand); color: var(--text); }
+.planner-cta strong { display: block; }
+.planner-cta span { font-size: 0.92rem; color: var(--text-secondary); }
+
+.feature {
+  max-width: 1040px; margin: 32px auto 8px; padding: 28px 32px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 40px; align-items: center;
+  background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-lg);
+}
+.feature h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; text-wrap: balance; }
+.feature p { color: var(--text-secondary); margin: 10px 0 18px; max-width: 54ch; }
+.feature-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; background: var(--text); color: var(--bg); font-weight: 600; border-radius: var(--radius); }
+.feature-btn:hover { color: var(--bg); opacity: 0.88; }
+.feature svg { width: 100%; height: auto; }
+.feature svg text { font: 500 11px var(--font); fill: var(--text-secondary); text-anchor: middle; }
+.feature svg line { stroke: var(--text-secondary); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.f-paid { fill: #b6d5f8; }
+.f-drop { fill: #257de0; }
+@media (prefers-color-scheme: dark) { .f-paid { fill: #1b4a7d; } .f-drop { fill: #338ced; } }
+@media (max-width: 760px) {
+  .feature { grid-template-columns: minmax(0, 1fr); margin: 24px 16px 8px; padding: 22px 18px; }
+  .feature svg { max-width: 320px; }
+}

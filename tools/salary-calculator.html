@@ -32,7 +32,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZ9hjQ.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZSH9HJTRGT"></script>
@@ -85,7 +84,7 @@
         "name": "How is Provident Fund (PF) calculated on salary?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Under the Employees' Provident Fund (EPF) scheme, both the employer and employee contribute 12% of the basic salary towards PF. The employer's 12% is split as 3.67% to EPF and 8.33% to EPS (Employee Pension Scheme, capped at Rs 15,000 basic). The employee's entire 12% goes to EPF. For basic salaries above Rs 15,000 per month, PF contribution can be limited to Rs 1,800 per month (12% of Rs 15,000), though many companies contribute on the full basic salary."
+          "text": "Under the Employees' Provident Fund (EPF) scheme, both the employer and employee contribute 12% of the basic salary towards PF. The employer's 12% is split as 3.67% to EPF and 8.33% to EPS (Employee Pension Scheme, capped at the PF wage limit). The employee's entire 12% goes to EPF. The wage limit rose from Rs 15,000 to Rs 25,000 a month on 17 September 2026, so PF held at the limit is now Rs 3,000 per month instead of Rs 1,800. Many companies contribute on the full basic salary."
         }
       },
       {
@@ -117,7 +116,7 @@
         "name": "How can I increase my take-home salary?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "To increase your take-home salary, you can: opt for the tax regime (old vs new) that results in lower tax based on your deductions; restructure your salary to include more tax-free components like HRA, leave travel allowance and meal coupons; maximise Section 80C investments (Rs 1.5 lakh) and 80D health insurance deductions; claim HRA exemption if you live in rented accommodation; opt out of PF if your basic salary exceeds Rs 15,000 per month (though this is not recommended for long-term savings); and submit investment proofs to your employer on time to reduce monthly TDS deduction."
+          "text": "To increase your take-home salary, you can: opt for the tax regime (old vs new) that results in lower tax based on your deductions; restructure your salary to include more tax-free components like HRA, leave travel allowance and meal coupons; maximise Section 80C investments (Rs 1.5 lakh) and 80D health insurance deductions; claim HRA exemption if you live in rented accommodation; ask for PF to be held at the wage limit instead of full basic pay (though this lowers your long-term savings); and submit investment proofs to your employer on time to reduce monthly TDS deduction."
         }
       }
     ]
@@ -172,6 +171,7 @@
   <header class="site-header">
     <a href="/" class="logo"><span>Tools</span>Hub</a>
     <nav>
+      <a href="/planner/">Planner</a>
       <a href="/tools/">Tools</a>
       <a href="/guides/">Guides</a>
       <a href="/pages/about.html">About</a>
@@ -187,11 +187,11 @@
     <!-- Heading -->
     <h1 style="font-size:1.6rem; font-weight:700; margin-top:20px;">Salary Calculator &mdash; Convert CTC to In-Hand Salary</h1>
     <p class="last-updated" style="color:var(--text-secondary); margin-bottom:4px;">Enter your CTC and salary structure to instantly calculate your monthly take-home pay with a full breakdown of deductions.</p>
-    <p class="last-updated">Last updated: March 2026</p>
+    <p class="last-updated">Last updated: December 2026</p>
 
     <!-- Instant Answer (AEO) -->
     <div class="instant-answer" style="background:linear-gradient(135deg,#f0f7ff,#e8f4f8);border-left:4px solid var(--primary,#2563eb);padding:1rem 1.25rem;border-radius:0 8px 8px 0;margin-bottom:1.5rem;font-size:0.95rem;line-height:1.6;">
-      <strong>Quick Answer:</strong> On a CTC of ₹12,00,000, your approximate monthly in-hand salary is <strong>₹83,000–₹88,000</strong> after EPF, professional tax, and income tax deductions. Calculate your exact take-home below.
+      <strong>Quick Answer:</strong> On a CTC of ₹12,00,000, your monthly in-hand salary is about <strong>₹88,000</strong> with PF on full basic pay, or <strong>₹92,000</strong> with PF held at the limit. Calculate your exact take-home below.
     </div>
 
     <!-- Tool Box -->
@@ -226,12 +226,13 @@
 
       <!-- PF Toggle -->
       <div class="form-group">
-        <label>Employer PF Contribution (12% of Basic)</label>
+        <label>Provident Fund (12% of basic)</label>
         <div class="pf-toggle" id="pfToggle">
-          <button type="button" class="active" data-val="yes">Yes</button>
-          <button type="button" data-val="no">No</button>
+          <button type="button" class="active" data-val="full">On full basic</button>
+            <button type="button" data-val="capped">Up to the limit</button>
+          <button type="button" data-val="none">No PF</button>
         </div>
-        <p class="input-note">Both employer and employee contribute 12% of basic salary</p>
+        <p class="input-note">You and your employer each pay 12%. The limit is ₹25,000 of basic a month since 17 September 2026, so ₹3,000 each.</p>
       </div>
 
       <!-- Professional Tax -->
@@ -294,16 +295,9 @@
       </div>
     </div>
 
-    <!-- AdSense Ad -->
-    <div style="margin:1.5rem 0;text-align:center;">
-      <ins class="adsbygoogle"
-           style="display:block;min-height:100px"
-           data-ad-client="ca-pub-6478161332276600"
-           data-ad-slot="auto"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
+    <a class="planner-cta" href="/planner/"><strong>See your pay month by month</strong><span>The salary planner shows every month until March, and what CTC to ask for in your next offer.</span></a>
+
+    <div class="ad-slot"></div>
 
     <!-- Share Buttons -->
     <div class="share-buttons" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin:1.5rem 0;padding:1rem;background:#f8f9fa;border-radius:8px;align-items:center;">
@@ -344,8 +338,8 @@
       <p>The Employees' Provident Fund (EPF) is a mandatory retirement savings scheme for organisations with 20 or more employees. Both the employer and the employee contribute 12% of the basic salary each month.</p>
       <ul>
         <li><strong>Employee contribution:</strong> 12% of basic salary goes entirely to the EPF account.</li>
-        <li><strong>Employer contribution:</strong> 12% of basic salary, split as 3.67% to EPF and 8.33% to EPS (Employee Pension Scheme). The EPS contribution is capped at &#8377;15,000 basic, meaning the maximum EPS contribution is &#8377;1,250 per month.</li>
-        <li><strong>Wage ceiling:</strong> PF is mandatory for employees earning basic salary up to &#8377;15,000 per month. For those earning above &#8377;15,000, PF can be restricted to &#8377;1,800 per month (12% of &#8377;15,000) by mutual agreement, though many companies contribute on the full basic salary.</li>
+        <li><strong>Employer contribution:</strong> 12% of basic salary, split as 3.67% to EPF and 8.33% to EPS (Employee Pension Scheme). The EPS part is capped at the wage limit, so the most that goes to EPS is &#8377;2,083 per month.</li>
+        <li><strong>Wage ceiling:</strong> since 17 September 2026, PF must cover pay up to &#8377;25,000 per month, up from &#8377;15,000. If your PF is held at the limit, your share went from &#8377;1,800 to &#8377;3,000 per month. Many companies contribute on the full basic salary instead.</li>
       </ul>
       <p>The employer's PF contribution is part of your CTC, so it reduces your gross salary. The employee's PF contribution is deducted from your gross salary, reducing your take-home pay. However, PF earns interest (currently 8.25% per annum) and is a powerful tool for long-term retirement savings with tax benefits under Section 80C.</p>
     </section>
@@ -383,7 +377,7 @@
           <tr><td>Uttarakhand</td><td>Nil</td></tr>
         </tbody>
       </table>
-      <p>Professional tax paid is deductible from your taxable income under both the old and new income tax regimes. If your state does not levy professional tax, set the value to zero in the calculator above.</p>
+      <p>Professional tax paid is deductible from your taxable income only under the old tax regime. If your state does not levy professional tax, set the value to zero in the calculator above.</p>
     </section>
 
     <!-- Tips to Maximise Take-Home -->
@@ -393,8 +387,8 @@
         <li><strong>Negotiate salary structure wisely.</strong> A lower basic salary means lower PF deduction and lower taxable income, but it also means lower PF savings and lower HRA. Find the right balance based on your financial goals and whether you rent a house.</li>
         <li><strong>Choose the right tax regime.</strong> Compare old and new tax regimes using our <a href="/tools/income-tax-calculator.html">Income Tax Calculator</a>. If your deductions under the old regime (80C, 80D, HRA, home loan) are above about &#8377;5.4 lakh at a &#8377;15 lakh salary, or &#8377;8 lakh at &#8377;25 lakh or more, the old regime may save you more tax.</li>
         <li><strong>Submit investment proofs early.</strong> Do not wait until the end of the financial year. Submit proofs of your 80C investments, 80D insurance premiums and rent receipts for HRA to your employer early so they reduce your monthly TDS, giving you more take-home pay throughout the year.</li>
-        <li><strong>Opt for tax-free components.</strong> Ask your employer to include meal coupons (up to &#8377;50 per meal), leave travel allowance, telephone and internet reimbursement, and fuel allowance in your CTC structure. These are tax-exempt up to specified limits.</li>
-        <li><strong>Claim HRA exemption if applicable.</strong> If you live in rented accommodation and receive HRA, you can claim exemption on the least of: actual HRA received, 50% of basic (40% in non-metro), or rent paid minus 10% of basic. Use our <a href="/tools/hra-calculator.html">HRA Calculator</a> to check your exemption.</li>
+        <li><strong>Opt for tax-free components.</strong> Ask your employer to include meal coupons (up to &#8377;200 per meal since April 2026), leave travel allowance, telephone and internet reimbursement, and fuel allowance in your CTC structure. These are tax-exempt up to specified limits.</li>
+        <li><strong>Claim HRA exemption if applicable.</strong> If you live in rented accommodation and receive HRA, you can claim exemption on the least of: actual HRA received, 50% of basic (40% outside the eight big cities), or rent paid minus 10% of basic. Use our <a href="/tools/hra-calculator.html">HRA Calculator</a> to check your exemption.</li>
         <li><strong>Utilise NPS for additional &#8377;50,000 deduction.</strong> Under Section 80CCD(1B), you can invest up to &#8377;50,000 in the National Pension System over and above the 80C limit and save additional tax under the old regime.</li>
       </ol>
     </section>
@@ -420,7 +414,7 @@
       <details class="faq-item">
         <summary>What is professional tax and who pays it?</summary>
         <div class="faq-answer">
-          <p>Professional tax is a state-imposed tax on salaried individuals and professionals. Your employer deducts it from your salary and remits it to the state government. The amount ranges from &#8377;0 to &#8377;2,500 per year depending on the state. States like Delhi, Rajasthan, Haryana and Uttar Pradesh do not levy professional tax. Professional tax paid is deductible from your taxable income under both old and new income tax regimes.</p>
+          <p>Professional tax is a state-imposed tax on salaried individuals and professionals. Your employer deducts it from your salary and remits it to the state government. The amount ranges from &#8377;0 to &#8377;2,500 per year depending on the state. States like Delhi, Rajasthan, Haryana and Uttar Pradesh do not levy professional tax. Professional tax paid is deductible from your taxable income only under the old tax regime.</p>
         </div>
       </details>
 
@@ -434,7 +428,7 @@
       <details class="faq-item">
         <summary>How does TDS work on salary?</summary>
         <div class="faq-answer">
-          <p>TDS (Tax Deducted at Source) is your income tax deducted by the employer every month. The employer projects your total annual income, applies the applicable tax slab rates (old or new regime), factors in deductions and exemptions based on proofs submitted, and divides the annual tax by 12 to calculate monthly TDS. You can reduce TDS by submitting investment proofs (80C, 80D, HRA receipts) to your employer. This calculator provides an estimated TDS figure based on the new tax regime slab rates for FY 2025-26.</p>
+          <p>TDS (Tax Deducted at Source) is your income tax deducted by the employer every month. The employer projects your total annual income, applies the applicable tax slab rates (old or new regime), factors in deductions and exemptions based on proofs submitted, and divides the annual tax by 12 to calculate monthly TDS. You can reduce TDS by submitting investment proofs (80C, 80D, HRA receipts) to your employer. This calculator provides an estimated TDS figure based on the new tax regime slab rates for FY 2026-27.</p>
         </div>
       </details>
 
@@ -446,16 +440,7 @@
       </details>
     </section>
 
-    <!-- AdSense Ad -->
-    <div style="margin:1.5rem 0;text-align:center;">
-      <ins class="adsbygoogle"
-           style="display:block;min-height:100px"
-           data-ad-client="ca-pub-6478161332276600"
-           data-ad-slot="auto"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
+    <div class="ad-slot"></div>
 
     <!-- Related Tools -->
     <section class="content-section">
@@ -463,7 +448,7 @@
       <div class="related-tools">
         <a href="/tools/income-tax-calculator.html" class="related-tool-card">
           <div class="rtc-title">Income Tax Calculator</div>
-          <div class="rtc-desc">Compare old and new tax regimes for FY 2025-26 and find which saves you more.</div>
+          <div class="rtc-desc">Compare old and new tax regimes for FY 2026-27 and find which saves you more.</div>
         </a>
         <a href="/tools/emi-calculator.html" class="related-tool-card">
           <div class="rtc-title">EMI Calculator</div>
@@ -527,19 +512,19 @@
       var calcBtn = document.getElementById('calcBtn');
       var resultBox = document.getElementById('resultBox');
       var pfToggle = document.getElementById('pfToggle');
-      var pfEnabled = true;
+      var pfMode = 'full', PF_LIMIT = 25000;
 
       // PF toggle
       pfToggle.querySelectorAll('button').forEach(function (btn) {
         btn.addEventListener('click', function () {
           pfToggle.querySelectorAll('button').forEach(function (b) { b.classList.remove('active'); });
           btn.classList.add('active');
-          pfEnabled = btn.getAttribute('data-val') === 'yes';
+          pfMode = btn.getAttribute('data-val');
           compute();
         });
       });
 
-      // New Tax Regime FY 2025-26 slabs (after standard deduction of 75,000)
+      // New tax regime FY 2026-27 slabs (after standard deduction of 75,000)
       var newSlabs = [
         { limit: 400000,   rate: 0 },
         { limit: 800000,   rate: 0.05 },
@@ -567,7 +552,8 @@
         // Estimate TDS under new regime
         // Standard deduction: 75,000
         var stdDeduction = 75000;
-        var taxableIncome = grossAnnual - stdDeduction - profTax;
+        // Professional tax is only deductible in the old regime
+        var taxableIncome = grossAnnual - stdDeduction;
         // Employee PF under 80C not applicable in new regime
         if (taxableIncome <= 0) return 0;
 
@@ -604,7 +590,8 @@
         var hraAnnual = Math.round(basicAnnual * hraPct / 100);
 
         // Employer PF: 12% of basic
-        var employerPF = pfEnabled ? Math.round(basicAnnual * 0.12) : 0;
+        var pfBase = pfMode === 'none' ? 0 : pfMode === 'capped' ? Math.min(basicAnnual, PF_LIMIT * 12) : basicAnnual;
+        var employerPF = Math.round(pfBase * 0.12);
 
         // Employer gratuity provision: 4.81% of basic (as per Payment of Gratuity Act)
         var gratuity = Math.round(basicAnnual * 0.0481);
@@ -617,7 +604,7 @@
         if (specialAllowance < 0) specialAllowance = 0;
 
         // Employee PF: 12% of basic
-        var employeePF = pfEnabled ? Math.round(basicAnnual * 0.12) : 0;
+        var employeePF = employerPF;
 
         // TDS estimate
         var tdsAnnual = estimateTDS(grossAnnual, employeePF, profTax);
@@ -737,5 +724,6 @@
       compute();
     })();
   </script>
+<script src="/assets/js/ads.js"></script>
 </body>
 </html>

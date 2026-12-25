@@ -32,7 +32,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZ9hjQ.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZSH9HJTRGT"></script>
@@ -160,6 +159,7 @@
   <header class="site-header">
     <a href="/" class="logo"><span>Tools</span>Hub</a>
     <nav>
+      <a href="/planner/">Planner</a>
       <a href="/tools/">Tools</a>
       <a href="/guides/">Guides</a>
       <a href="/pages/about.html">About</a>
@@ -175,11 +175,11 @@
     <!-- Heading -->
     <h1 style="font-size:1.6rem; font-weight:700; margin-top:20px;">TDS Calculator &mdash; Calculate Tax Deducted at Source</h1>
     <p class="last-updated" style="color:var(--text-secondary); margin-bottom:4px;">Calculate TDS on salary, interest, rent, professional fees and contractor payments for India.</p>
-    <p class="last-updated">Last updated: March 2026</p>
+    <p class="last-updated">Last updated: December 2026</p>
 
     <!-- Instant Answer (AEO) -->
     <div class="instant-answer" style="background:linear-gradient(135deg,#f0f7ff,#e8f4f8);border-left:4px solid var(--primary,#2563eb);padding:1rem 1.25rem;border-radius:0 8px 8px 0;margin-bottom:1.5rem;font-size:0.95rem;line-height:1.6;">
-      <strong>Quick Answer:</strong> On a salary of ₹15,00,000, tax under the new regime for FY 2025-26 is about ₹97,500, so the monthly TDS is approximately <strong>₹8,125</strong>. Calculate TDS on your income below.
+      <strong>Quick Answer:</strong> On a salary of ₹15,00,000, tax under the new regime for FY 2026-27 is about ₹97,500, so the monthly TDS is approximately <strong>₹8,125</strong>. Calculate TDS on your income below.
     </div>
 
     <!-- Tool Box -->
@@ -249,16 +249,9 @@
     </div>
     <!-- End Tool Box -->
 
-    <!-- AdSense Ad -->
-    <div style="margin:1.5rem 0;text-align:center;">
-      <ins class="adsbygoogle"
-           style="display:block;min-height:100px"
-           data-ad-client="ca-pub-6478161332276600"
-           data-ad-slot="auto"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
+    <a class="planner-cta" href="/planner/"><strong>Will your tax cut jump from January?</strong><span>The salary planner shows your take-home for each month until March.</span></a>
+
+    <div class="ad-slot"></div>
 
     <!-- Content Section: How to Use -->
     <section class="content-section" style="margin-top:40px;">
@@ -283,7 +276,8 @@
 
     <!-- TDS Rates Table -->
     <section class="content-section">
-      <h2>TDS Rates for FY 2025-26 (AY 2026-27)</h2>
+      <h2>TDS rates by section</h2>
+      <p>The section numbers below are from the 1961 Act, which most people still search for. Since 1 April 2026 the Income-tax Act, 2025 puts TDS on salary in section 392 and most other TDS in section 393. Most rates and limits stayed the same.</p>
       <p>The following table lists the commonly applicable TDS rates under the Income Tax Act. These rates apply when the payee has furnished a valid PAN. Without PAN, TDS is deducted at 20% or the rate in the table, whichever is higher.</p>
       <div style="overflow-x:auto;">
         <table class="tds-rates-table">
@@ -391,16 +385,7 @@
       </details>
     </section>
 
-    <!-- AdSense Ad -->
-    <div style="margin:1.5rem 0;text-align:center;">
-      <ins class="adsbygoogle"
-           style="display:block;min-height:100px"
-           data-ad-client="ca-pub-6478161332276600"
-           data-ad-slot="auto"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
+    <div class="ad-slot"></div>
 
     <!-- Related Tools -->
     <section class="content-section">
@@ -545,5 +530,6 @@
       compute();
     })();
   </script>
+<script src="/assets/js/ads.js"></script>
 </body>
 </html>

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GST Calculator — Calculate GST Amount Instantly | ToolsHub</title>
-  <meta name="description" content="Free online GST calculator for India. Add or remove GST at 3%, 5%, 12%, 18% or 28%. See CGST, SGST split and total amount instantly.">
-  <meta name="keywords" content="GST calculator, GST calculator India, add GST, remove GST, CGST SGST calculator, reverse GST calculator, 18% GST, 28% GST">
+  <meta name="description" content="Free online GST calculator for India. Add or remove GST at 3%, 5%, 18% or 40%. See CGST, SGST split and total amount instantly.">
+  <meta name="keywords" content="GST calculator, GST calculator India, add GST, remove GST, CGST SGST calculator, reverse GST calculator, 18% GST, 40% GST, new GST rates">
   <meta name="author" content="Akib Saify">
   <link rel="canonical" href="https://tools.akibsaify.in/tools/gst-calculator.html">
 
@@ -32,7 +32,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZ9hjQ.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZSH9HJTRGT"></script>
@@ -58,7 +57,7 @@
       "price": "0",
       "priceCurrency": "INR"
     },
-    "description": "Free online GST calculator for India. Add or remove GST at 3%, 5%, 12%, 18% or 28%. See CGST and SGST split instantly.",
+    "description": "Free online GST calculator for India. Add or remove GST at 3%, 5%, 18% or 40%. See CGST and SGST split instantly.",
     "speakable": {
       "@type": "SpeakableSpecification",
       "cssSelector": [".instant-answer", "h1", ".faq-item summary"]
@@ -77,7 +76,7 @@
         "name": "What are the current GST rates in India?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "India has five main GST rate slabs: 0% (essential items like fresh fruits, vegetables and milk), 3% (gold, silver and platinum), 5% (household necessities like packaged food, economy rail tickets and footwear below Rs 500), 12% (processed food, business class air tickets and apparel above Rs 1,000), 18% (most goods and services including electronics, restaurants with AC, IT services and financial services), and 28% (luxury and demerit goods such as automobiles, cement, tobacco and aerated drinks)."
+          "text": "Since 22 September 2025, India has three main GST rates: 5% for everyday items such as soap, butter, packaged food and clothes up to Rs 2,500; 18% for most goods and services, including phones, air conditioners, small cars and cement; and 40% for tobacco, pan masala, aerated drinks, large cars and motorcycles above 350cc. Fresh fruit, vegetables and milk are at 0%, and gold and silver are at 3%. The old 12% and 28% rates were removed."
         }
       },
       {
@@ -143,6 +142,7 @@
   <header class="site-header">
     <a href="/" class="logo"><span>Tools</span>Hub</a>
     <nav>
+      <a href="/planner/">Planner</a>
       <a href="/tools/">Tools</a>
       <a href="/guides/">Guides</a>
       <a href="/pages/about.html">About</a>
@@ -158,7 +158,7 @@
     <!-- Heading -->
     <h1 style="font-size:1.6rem; font-weight:700; margin-top:20px;">GST Calculator &mdash; Calculate GST Amount Instantly</h1>
     <p class="last-updated" style="color:var(--text-secondary); margin-bottom:4px;">Add or remove GST at any Indian tax slab. See CGST, SGST split and total price instantly.</p>
-    <p class="last-updated">Last updated: March 2026</p>
+    <p class="last-updated">Last updated: December 2026</p>
 
     <!-- Instant Answer (AEO) -->
     <div class="instant-answer" style="background:linear-gradient(135deg,#f0f7ff,#e8f4f8);border-left:4px solid var(--primary,#2563eb);padding:1rem 1.25rem;border-radius:0 8px 8px 0;margin-bottom:1.5rem;font-size:0.95rem;line-height:1.6;">
@@ -182,9 +182,12 @@
         <select id="gstRate" style="min-height:44px; padding:10px 12px; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg); font-size:1rem; width:100%;">
           <option value="3">3%</option>
           <option value="5">5%</option>
-          <option value="12">12%</option>
-          <option value="18" selected>18%</option>
-          <option value="28">28%</option>
+                    <option value="18" selected>18%</option>
+          <option value="40">40%</option>
+          <optgroup label="Old rates, before 22 September 2025">
+            <option value="12">12%</option>
+            <option value="28">28%</option>
+          </optgroup>
         </select>
       </div>
 
@@ -229,16 +232,7 @@
       </div>
     </div>
 
-    <!-- AdSense Ad -->
-    <div style="margin:1.5rem 0;text-align:center;">
-      <ins class="adsbygoogle"
-           style="display:block;min-height:100px"
-           data-ad-client="ca-pub-6478161332276600"
-           data-ad-slot="auto"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
+    <div class="ad-slot"></div>
 
     <!-- Share Buttons -->
     <div class="share-buttons" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin:1.5rem 0;padding:1rem;background:#f8f9fa;border-radius:8px;align-items:center;">
@@ -254,7 +248,7 @@
       <p>This free online GST calculator helps you compute the Goods and Services Tax for any amount under India's GST regime. Whether you are a business owner generating invoices, a freelancer pricing services, or a consumer verifying a bill, follow these steps:</p>
       <ol>
         <li><strong>Enter the Amount</strong> &mdash; Type the base price (before GST) or the total price (including GST) depending on what you already know. For example, enter 10,000 if that is your product cost.</li>
-        <li><strong>Select the GST Rate</strong> &mdash; Choose the applicable GST slab from the dropdown: 3%, 5%, 12%, 18% or 28%. Most services and electronics fall under 18%, while luxury goods attract 28%.</li>
+        <li><strong>Select the GST Rate</strong> &mdash; Choose the applicable GST slab from the dropdown: 3%, 5%, 18% or 40%. Most goods and services are at 18%. Use 12% or 28% only for a bill dated before 22 September 2025.</li>
         <li><strong>Choose the Calculation Type</strong> &mdash; Select "Add GST to amount" if you have the base price and want the final inclusive price. Select "Remove GST from amount" if you have the GST-inclusive price and want to find the original cost and tax component.</li>
         <li><strong>View Your Results</strong> &mdash; The calculator instantly displays the original price, total GST amount, CGST and SGST split, and the total payable amount. Results update automatically whenever you change any input.</li>
       </ol>
@@ -263,21 +257,20 @@
     <!-- GST Rate Categories -->
     <section class="content-section">
       <h2>GST Rate Categories in India</h2>
-      <p>India's GST structure uses multiple rate slabs to balance revenue collection with the affordability of essential goods. Here is a comprehensive breakdown of each slab with common examples:</p>
+      <p>India's GST structure uses multiple rate slabs to balance revenue collection with the affordability of essential goods. The rates were simplified on 22 September 2025. These are the current ones, with common examples:</p>
       <table class="formula-table">
         <thead>
           <tr><th>GST Rate</th><th>Category</th><th>Examples</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>0%</strong></td><td>Exempt / Essential</td><td>Fresh fruits, vegetables, milk, eggs, bread, salt, natural honey, educational services, healthcare services</td></tr>
-          <tr><td><strong>3%</strong></td><td>Precious Metals</td><td>Gold, silver, platinum, diamonds, gold jewellery, silver ornaments</td></tr>
-          <tr><td><strong>5%</strong></td><td>Necessities</td><td>Packaged food items, sugar, tea, coffee, edible oils, economy class air tickets, footwear below &#8377;500, fertilisers, newspapers</td></tr>
-          <tr><td><strong>12%</strong></td><td>Standard (Lower)</td><td>Processed food, butter, ghee, fruit juices, apparel above &#8377;1,000, business class air tickets, mobile phones, sewing machines</td></tr>
-          <tr><td><strong>18%</strong></td><td>Standard</td><td>Most goods and services &mdash; electronics, computers, refrigerators, restaurant meals (AC), IT services, financial services, telecom, hair oil, toothpaste, steel products</td></tr>
-          <tr><td><strong>28%</strong></td><td>Luxury / Demerit</td><td>Automobiles, cement, chocolates, pan masala, tobacco products, aerated drinks, washing machines, air conditioners, dishwashers, paint</td></tr>
+          <tr><td><strong>0%</strong></td><td>Exempt / Essential</td><td>Fresh fruit, vegetables, milk, eggs, bread, salt, education, healthcare, personal life and health insurance</td></tr>
+          <tr><td><strong>3%</strong></td><td>Precious Metals</td><td>Gold, silver, platinum and jewellery</td></tr>
+          <tr><td><strong>5%</strong></td><td>Necessities</td><td>Soap, shampoo, toothpaste, butter, ghee, namkeen, packaged food, tea, coffee, sugar, clothes and footwear up to &#8377;2,500, bicycles, economy air tickets</td></tr>
+          <tr><td><strong>18%</strong></td><td>Standard</td><td>Most goods and services: phones, laptops, TVs, air conditioners, washing machines, small cars, motorcycles up to 350cc, cement, telecom, IT and financial services</td></tr>
+          <tr><td><strong>40%</strong></td><td>Luxury / Demerit</td><td>Pan masala, cigarettes and other tobacco, aerated and caffeinated drinks, large cars, motorcycles above 350cc, yachts</td></tr>
         </tbody>
       </table>
-      <p>Note: Some items under the 28% slab also attract an additional GST compensation cess. For instance, luxury cars may have a cess of 1% to 22% on top of the 28% GST, and aerated drinks carry a 12% cess.</p>
+      <p>The 12% and 28% rates ended on 21 September 2025, except on tobacco and pan masala, which moved to 40% on 1 February 2026. The calculator still offers the old rates so you can check older bills.</p>
     </section>
 
     <!-- How GST Works -->
@@ -318,7 +311,7 @@
       <details class="faq-item">
         <summary>What are the current GST rates in India?</summary>
         <div class="faq-answer">
-          <p>India has five main GST rate slabs: 0% for essential items like fresh fruits, vegetables and milk; 3% for gold and silver; 5% for household necessities like packaged food and economy rail tickets; 12% for processed food and business class air tickets; 18% for most goods and services including electronics, IT services and financial services; and 28% for luxury and demerit goods such as automobiles, cement, tobacco and aerated drinks. Some items also attract an additional compensation cess above the 28% slab.</p>
+          <p>Since 22 September 2025 there are three main rates: 5% for everyday items, 18% for most goods and services, and 40% for tobacco, pan masala, aerated drinks, large cars and motorcycles above 350cc. Fresh fruit, vegetables and milk are at 0%, and gold and silver are at 3%. The old 12% and 28% rates are gone.</p>
         </div>
       </details>
 
@@ -358,16 +351,7 @@
       </details>
     </section>
 
-    <!-- AdSense Ad -->
-    <div style="margin:1.5rem 0;text-align:center;">
-      <ins class="adsbygoogle"
-           style="display:block;min-height:100px"
-           data-ad-client="ca-pub-6478161332276600"
-           data-ad-slot="auto"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
+    <div class="ad-slot"></div>
 
     <!-- Related Tools -->
     <section class="content-section">
@@ -508,5 +492,6 @@
       compute();
     })();
   </script>
+<script src="/assets/js/ads.js"></script>
 </body>
 </html>

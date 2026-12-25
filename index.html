@@ -20,7 +20,6 @@
   <meta name="twitter:description" content="Free online calculators for finance, math, health & everyday life. Instant results, no signup.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZ9hjQ.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
   <meta name="google-adsense-account" content="ca-pub-6478161332276600">
@@ -69,6 +68,7 @@
   <header class="site-header" id="site-header">
     <a href="/" class="logo"><span>Tools</span>Hub</a>
     <nav>
+      <a href="/planner/">Planner</a>
       <a href="/tools/">Tools</a>
       <a href="/guides/">Guides</a>
       <a href="/pages/about.html">About</a>
@@ -98,6 +98,21 @@
     </div>
   </section>
 
+  <!-- Salary planner -->
+  <section class="feature" aria-labelledby="feature-title">
+    <div>
+      <h2 id="feature-title">Will your pay drop in January?</h2>
+      <p>See your take-home for every month until March, the tax steps that are worth it for you, and what CTC to ask for in your next offer. Nothing you type leaves your device.</p>
+      <a href="/planner/" class="feature-btn">Open the salary planner</a>
+    </div>
+    <svg viewBox="0 0 320 150" role="img" aria-label="Example chart: monthly take-home stays level from April to December, then drops from January to March">
+      <g class="f-paid"><rect x="8" y="34" width="16" height="92" rx="3"/><rect x="34" y="34" width="16" height="92" rx="3"/><rect x="60" y="34" width="16" height="92" rx="3"/><rect x="86" y="34" width="16" height="92" rx="3"/><rect x="112" y="34" width="16" height="92" rx="3"/><rect x="138" y="34" width="16" height="92" rx="3"/><rect x="164" y="34" width="16" height="92" rx="3"/><rect x="190" y="34" width="16" height="92" rx="3"/><rect x="216" y="34" width="16" height="92" rx="3"/></g>
+      <g class="f-drop"><rect x="242" y="76" width="16" height="50" rx="3"/><rect x="268" y="76" width="16" height="50" rx="3"/><rect x="294" y="76" width="16" height="50" rx="3"/></g>
+      <line x1="4" x2="314" y1="34" y2="34"/>
+      <text x="16" y="144">Apr</text><text x="224" y="144">Dec</text><text x="250" y="144">Jan</text><text x="302" y="144">Mar</text>
+    </svg>
+  </section>
+
   <!-- Category Filter -->
   <div class="category-bar" id="category-bar">
     <button class="cat-pill active" data-cat="all">All Tools</button>
@@ -110,6 +125,12 @@
   <!-- Tools Grid -->
   <div class="tools-grid" id="tools-grid">
     <!-- Finance & Banking -->
+    <a href="/planner/" class="tool-card" data-cat="tax" data-keywords="salary planner take home in hand ctc tax regime offer compare job january march tds proof hra pf nps">
+      <div class="tc-icon">🧭</div>
+      <div class="tc-title">Salary Planner</div>
+      <div class="tc-desc">Take-home month by month, tax steps worth taking, and job offers compared</div>
+      <span class="tc-cat">Salary</span>
+    </a>
     <a href="/tools/emi-calculator.html" class="tool-card" data-cat="finance" data-keywords="emi loan home car personal monthly installment mortgage">
       <div class="tc-icon">🏦</div>
       <div class="tc-title">EMI Calculator</div>
@@ -257,13 +278,7 @@
 
   <!-- AdSense Ad -->
   <div style="margin:2rem auto;text-align:center;max-width:1080px;padding:0 20px;min-height:100px;">
-    <ins class="adsbygoogle"
-         style="display:block;min-height:100px"
-         data-ad-client="ca-pub-6478161332276600"
-         data-ad-slot="auto"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    <div class="ad-slot"></div>
   </div>
 
   <footer class="site-footer">
@@ -324,5 +339,6 @@
     });
   })();
   </script>
+<script src="/assets/js/ads.js"></script>
 </body>
 </html>
